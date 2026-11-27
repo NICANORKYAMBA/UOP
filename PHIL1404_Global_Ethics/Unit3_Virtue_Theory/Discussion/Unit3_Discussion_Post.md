@@ -14,7 +14,7 @@ Patience, as Aristotle describes virtue, is not a rule but a skill that grows wi
 
 ## Are Virtuous People Happier?
 
-In my experience, yes, but not always in the way people expect. Aristotle argues that eudaimonia is not momentary pleasure but lasting flourishing: one swallow does not make a summer, and one good day does not make a happy life (Giles, 2019). The virtuous people I know are not always cheerful, but they seem settled.
+In my experience, yes, but not always in the way people expect. For Aristotle, eudaimonia means flourishing over a whole lifetime, not a passing good feeling; a single good day no more makes a happy life than a single bird makes a season (Giles, 2019). The virtuous people I know are not always cheerful, but they seem settled.
 
 My grandmother in Kenya is a clear example. She has never been wealthy, but she is known for honesty and generosity. Neighbours trust her with money for their savings group, and people visit her for advice. She has had hard years, yet she carries a deep peace, and her days are full of relationships built on trust. By contrast, I once worked with a very talented engineer who cut corners and took credit for others' work. He was promoted quickly, but he was always anxious about being exposed, and eventually he left after a dispute. His success brought pleasure, not contentment.
 
