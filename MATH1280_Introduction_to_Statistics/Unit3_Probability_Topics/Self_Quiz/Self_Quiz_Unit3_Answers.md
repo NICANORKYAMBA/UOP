@@ -4,7 +4,7 @@
 
 1. **32/72.** Same colour without replacement: RR = (4/9)(3/8) = 12/72, BB = (5/9)(4/8) = 20/72, total 32/72 = 4/9.
 2. **equals to P(A).** If A and B are independent, knowing B does not change A, so P(A | B) = P(A).
-3. **The option below 0 or above 1** (for example −0.2, 1.5, or 5/4). A probability must be between 0 and 1 inclusive. The options were images and did not come through in the paste.
+3. **−1.** A probability must be between 0 and 1 inclusive, so −1 is impossible; 0, 0.5, and 1 are all valid.
 4. **0.8.** P(A ∪ B) = 0.60 + 0.40 − 0.20 = 0.80.
 5. **The relationship between different sets.**
 
