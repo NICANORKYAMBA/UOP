@@ -19,8 +19,10 @@ A functional dependency X → Y means each value of X fixes exactly one value of
 
 - **Authors:** AuthorID → AuthorName
 - **Books:** BookID → Title, Genre, AuthorID
+- **Derived through the foreign key:** BookID → AuthorName, because BookID fixes one AuthorID and AuthorID fixes one name.
+- **Not dependencies:** AuthorName does not determine AuthorID, since two writers can share a name, and Title does not determine BookID, since different books can share a title. This is why the IDs, not names or titles, serve as keys.
 
-The second line is the real issue. Because BookID is the key, the design claims BookID → AuthorID: one book, one author. That models the relationship as one-to-many, while in reality it is many-to-many. One book can have several authors, and one author can write several books. A book's authors are a multivalued fact, not a single value (Peterson, 2023).
+The second line is the real issue. Because BookID is the key, the design claims BookID → AuthorID: one book, one author. That models the relationship as one-to-many, while in reality it is many-to-many. One book can have several authors, and one author can write several books. A book's authors are a multivalued fact, not a single value (Peterson, 2023). Through the derived dependency, every query that joins the two tables returns exactly one author name per book, so author searches, author pages, and royalty reports all miss co-authors.
 
 Changing the key does not fix it. If we made the key of Books the composite (BookID, AuthorID) so that each author gets a row, Title and Genre would still depend on BookID alone. That is a partial dependency, so the table would fail second normal form, and the title would repeat once per author (Watt & Eng, 2014, Chapter 12). The dependency structure itself shows that author information does not belong inside Books.
 

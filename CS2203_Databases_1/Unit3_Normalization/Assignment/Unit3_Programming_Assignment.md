@@ -4,8 +4,6 @@
 **Student:** Nicanor Maswili
 **Due:** December 2, 2026
 
-This paper normalizes the library Books relation step by step to BCNF.
-
 ## a) Normalization and Why It Matters
 
 Normalization is the process of organizing attributes into relations, guided by functional dependencies and keys, so that each fact is stored only once (Vidhya et al., 2016, pp. 184-190; CBT Nuggets, 2021). A functional dependency X → Y means a value of X fixes exactly one value of Y; X is the determinant (Watt & Eng, 2014, Chapter 11).
@@ -30,7 +28,7 @@ The original relation contains these dependencies:
 
 - **FD1:** Book_ID → ISBN (each copy belongs to one edition)
 - **FD2:** ISBN → Title, Publisher, Publication_Year, Price
-- **FD3:** Book_ID → Title, Publisher, Publication_Year, Price (follows from FD1 and FD2 by transitivity)
+- **FD3:** Book_ID → Title, Publisher, Publication_Year, Price (by transitivity)
 - **Multivalued facts:** an edition has independent sets of authors and genres (Peterson, 2023a).
 
 ### 1NF: Atomic values
@@ -39,11 +37,11 @@ The original relation contains these dependencies:
 
 Books_1NF (**Book_ID, Author, Genre**, ISBN, Title, Publisher, Publication_Year, Price)
 
-The key becomes (Book_ID, Author, Genre). A copy with two authors and two genres now needs four rows, each repeating the title and price.
+The key becomes (Book_ID, Author, Genre), and a copy with two authors and two genres needs four rows repeating the title and price.
 
 ### 2NF: Remove partial dependencies
 
-FD1 and FD3 depend on Book_ID alone, only part of the key, which 2NF forbids (Watt & Eng, 2014, Chapter 12). They move to a table keyed by Book_ID, and authors and genres get separate tables so the two independent lists stop multiplying rows:
+FD1 and FD3 depend on Book_ID alone, only part of the key, which 2NF forbids (Watt & Eng, 2014, Chapter 12). They move to a table keyed by Book_ID, and the independent author and genre lists get separate tables:
 
 - Copy_Info (**Book_ID**, ISBN, Title, Publisher, Publication_Year, Price)
 - Copy_Author (**Book_ID, Author**)
@@ -75,17 +73,28 @@ A relation is in BCNF only if every determinant is a candidate key (Watt & Eng, 
 
 BCNF differs from 3NF only when a table has more than one candidate key and some determinant is not a key (Vidhya et al., 2016, pp. 192-194; CodeLucky, 2025). No table here has that pattern, so the 3NF design is already in BCNF. Because two writers can share a name, I add Author (**Author_ID**, Author_Name); its only determinant is its key, so BCNF holds.
 
+**Table 2**
+
+*How Each Dependency Is Addressed*
+
+| Dependency | Resolved in | Now stored in |
+|---|---|---|
+| Lists in Author and Genre | 1NF | One value per row |
+| FD1 and FD3 (partial) | 2NF | Copy_Info, then Copy |
+| Authors and genres (multivalued) | 2NF | Separate tables |
+| FD2 (transitive) | 3NF | Edition |
+
 **Figure 1**
 
 *Final BCNF Schema*
 
 [FIGURE figures/fig1_bcnf_schema.png]
 
-Tested in SQLite, the schema stored a shared title once and rejected a copy with a missing ISBN.
+Tested in SQLite, the schema stored a shared title once and rejected orphan copies.
 
 ## d) Higher Versus Lower Normal Forms
 
-**Database design.** At 3NF and BCNF, each table describes one subject, so the schema is easier to understand and extend, at the cost of more tables and keys (Peterson, 2023b).
+**Database design.** At 3NF and BCNF, each table describes one subject, so the schema is easier to understand and extend, at the cost of more tables and keys (Peterson, 2023b). 1NF and 2NF need fewer tables but mix subjects.
 
 **Querying efficiency.** Normalized tables are smaller and an update touches one row, but listing a copy with its title and authors needs joins across four tables, which slow reads as data grows (Peterson, 2023b). A 1NF table needs no joins but stores far more data.
 
