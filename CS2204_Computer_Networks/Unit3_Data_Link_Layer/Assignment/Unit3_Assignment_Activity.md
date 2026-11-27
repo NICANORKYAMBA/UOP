@@ -10,7 +10,7 @@ This paper analyzes a 1200-bit frame with CRC remainder 1011, then applies Selec
 
 ### How CRC works
 
-CRC treats a frame as a binary polynomial and divides it by an agreed generator using modulo-2 arithmetic (XOR). The sender appends N zero bits to the message (N is the degree of the generator), divides, and sends the message followed by the N-bit remainder, the CRC (Dordal, 2023, Section 7.4.1). The receiver divides the whole received frame by the same generator. A remainder of 0000 means no error was detected; any other remainder means the frame was corrupted.
+CRC treats a frame as a binary polynomial and divides it by an agreed generator using modulo-2 arithmetic (XOR). The sender appends N zero bits to the message (N is the degree of the generator), divides, and sends the message followed by the N-bit remainder, the CRC (Dordal, 2023, Section 7.4.1). The receiver divides the whole received frame by the same generator. A remainder of 0000 means no detected error; anything else means corruption.
 
 Here the generator is x⁴ + x³ + x² + 1, which in binary is **11101**. It has degree 4, so the CRC is 4 bits long and the 1200-bit frame contains 1196 data bits plus the 4-bit CRC.
 
@@ -36,11 +36,11 @@ I calculated xⁱ mod G(x) for every position:
 
 The remainder **1011 does not appear in the table**, so no single-bit error can produce it. It cannot come from a double-bit error either: G(x) = (x + 1)(x³ + x + 1), and because of the (x + 1) factor every error with an even number of flipped bits leaves a remainder with an even number of 1s, while 1011 has three. The error therefore involves at least three bits, for example bits 0, 1, and 3 (since 0001 ⊕ 0010 ⊕ 1000 = 1011), but at least six other three-bit patterns inside the first seven positions give the same remainder, and the pattern repeats along the whole frame.
 
-This is the key finding: **CRC detects this error but cannot correct it**, because many different error patterns share the remainder 1011. Multi-bit errors like this are typical of interference from nearby electrical equipment, which Dordal (2023, Section 7.4) notes usually corrupts several bits at once.
+Key finding: **CRC detects this error but cannot correct it**, because many error patterns share the remainder 1011. Multi-bit errors like this are typical of interference from nearby electrical equipment, which Dordal (2023, Section 7.4) notes usually corrupts several bits at once.
 
 ### Step 3: Correcting the frame
 
-The correct frame is recovered the way real link protocols do it: the receiver **discards the damaged frame and requests retransmission** through ARQ, and the sender resends the original codeword (Dordal, 2023, Section 7.4). When the retransmitted frame arrives, the receiver divides it again; a remainder of 0000 confirms that the corrected frame is valid. If forward correction were required, the network would need an error-correcting code such as a Hamming code instead of a plain CRC (Sudhakar Atchala, 2021).
+The correct frame is recovered the way real link protocols do it: the receiver **discards the damaged frame and requests retransmission** through ARQ, and the sender resends the original codeword (Dordal, 2023, Section 7.4). When the retransmitted frame arrives, the receiver divides it again; a remainder of 0000 confirms that the corrected frame is valid. Correcting errors without retransmission would need an error-correcting code such as a Hamming code (Sudhakar Atchala, 2021).
 
 ### Worked example
 
