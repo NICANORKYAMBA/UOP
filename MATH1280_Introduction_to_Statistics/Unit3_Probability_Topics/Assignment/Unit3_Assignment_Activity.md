@@ -16,9 +16,9 @@ Group A rolls one die and sorts results as even or odd. Group B flips a coin and
 
 **Sample space.** The set of all possible outcomes (Illowsky et al., 2023, Section 3.1). For Group A, S = {1, 2, 3, 4, 5, 6}. For Group B, S = {H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6}, which has 2 × 6 = 12 outcomes.
 
-**Event.** Any combination of outcomes, written with a capital letter. In Group A, E = rolling an even number = {2, 4, 6} and O = rolling an odd number = {1, 3, 5}.
+**Event.** Any combination of outcomes, written with a capital letter (Illowsky et al., 2023, Section 3.1). In Group A, E = rolling an even number = {2, 4, 6} and O = rolling an odd number = {1, 3, 5}.
 
-**Probability.** A number from 0 to 1 that measures how likely an event is; with equally likely outcomes, P(A) = (outcomes in A) / (outcomes in S). So P(E) = 3/6 = 0.5 for Group A, and P(H3) = 1/12 ≈ 0.083 for Group B.
+**Probability.** A number from 0 to 1 that measures how likely an event is; with equally likely outcomes, P(A) = (outcomes in A) / (outcomes in S) (Illowsky et al., 2023, Section 3.1). So P(E) = 3/6 = 0.5 for Group A, and P(H3) = 1/12 ≈ 0.083 for Group B.
 
 **Mutually exclusive events.** Events that cannot happen at the same time, so P(A AND B) = 0 (Illowsky et al., 2023, Section 3.2). Even and odd in Group A are mutually exclusive: E and O share no outcome, so P(E AND O) = 0, and by the addition rule P(E OR O) = 0.5 + 0.5 = 1 (Blitz-Jones, 2020).
 
