@@ -4,13 +4,13 @@
 **Student:** Nicanor Maswili
 **Due:** December 2, 2026
 
-This paper analyzes a 1200-bit frame whose CRC check returned a remainder of 1011, and then applies Selective Repeat ARQ to a window of eight frames.
+This paper analyzes a 1200-bit frame with CRC remainder 1011, then applies Selective Repeat ARQ to eight frames.
 
 ## Part A: CRC Error Detection and Correction
 
 ### How CRC works
 
-CRC treats a frame as a polynomial with binary coefficients and divides it by an agreed generator polynomial using modulo-2 arithmetic, where subtraction is XOR. The sender appends N zero bits to the message (N is the degree of the generator), divides, and sends the message followed by the N-bit remainder, the CRC (Dordal, 2023, Section 7.4.1). The receiver divides the whole received frame by the same generator. A remainder of 0000 means no error was detected; any other remainder means the frame was corrupted.
+CRC treats a frame as a binary polynomial and divides it by an agreed generator using modulo-2 arithmetic (XOR). The sender appends N zero bits to the message (N is the degree of the generator), divides, and sends the message followed by the N-bit remainder, the CRC (Dordal, 2023, Section 7.4.1). The receiver divides the whole received frame by the same generator. A remainder of 0000 means no error was detected; any other remainder means the frame was corrupted.
 
 Here the generator is x⁴ + x³ + x² + 1, which in binary is **11101**. It has degree 4, so the CRC is 4 bits long and the 1200-bit frame contains 1196 data bits plus the 4-bit CRC.
 
@@ -62,7 +62,7 @@ To show the whole process, I applied the same generator to a short 10-bit messag
 00000000001011   remainder = 1011, error detected
 ```
 
-4. The frame is discarded and a NAK is sent. The retransmitted codeword 11010110111000 divides to remainder 0000, so it is accepted.
+4. If the error is assumed to be the smallest burst matching the syndrome, bits 0, 1, and 3, correction is R ⊕ E = 11010110110011 ⊕ 00000000001011 = **11010110111000**, the original codeword, which divides with remainder 0000. Because other patterns match too, the safe practice is still to discard the frame and request it again.
 
 All divisions were verified in Python.
 
