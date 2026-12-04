@@ -41,6 +41,8 @@ JOBS = [
      "Unit2_Descriptive_Statistics/Discussion/Unit2_Discussion_Post.docx", False, "November 25, 2026"),
     ("Unit3_Probability_Topics/Assignment/Unit3_Assignment_Activity.md",
      "Unit3_Probability_Topics/Assignment/Unit3_Assignment_Activity.docx", True, "December 2, 2026"),
+    ("Unit4_Discrete_Random_Variables/Assignment/Unit4_Assignment_Activity.md",
+     "Unit4_Discrete_Random_Variables/Assignment/Unit4_Assignment_Activity.docx", True, "December 9, 2026"),
 ]
 
 URL = re.compile(r"(https?://\S+)")
