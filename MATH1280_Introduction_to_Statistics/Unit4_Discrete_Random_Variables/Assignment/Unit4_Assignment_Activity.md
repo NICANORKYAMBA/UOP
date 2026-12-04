@@ -32,7 +32,7 @@ If the probabilities did not sum to 1, the distribution would be invalid:
 - **A sum below 1** means outcomes are missing, such as a snack the table leaves out.
 - **A sum above 1** means outcomes are double-counted or the data contain errors.
 
-Either way, expected values from the table would be wrong and inventory plans would rest on false numbers, so the data must be corrected first, for example by adding an "Other" category.
+Either way, expected values and inventory plans would be wrong, so the data must be corrected first, for example with an "Other" category.
 
 ## Question 2: Expected Value and Standard Deviation per Juice Sale
 
@@ -57,7 +57,7 @@ Let X be the price of one juice purchase. The expected value is μ = E(X) = Σ x
 
 **Check:** using the shortcut formula, E(X²) = 12.25(0.40) + 25(0.35) + 49(0.25) = 25.90, and σ² = 25.90 − 4.90² = 1.89, which matches.
 
-On average, FreshMart earns **$4.90 per juice sale**. Individual sales usually fall within about $1.37 of that figure. Over 1,000 sales, the store can expect revenue of about $4,900.
+On average, FreshMart earns **$4.90 per juice sale**. Individual sales usually fall within about $1.37 of that figure.
 
 ## Question 3: Binomial Distribution for Bread Quality
 
@@ -65,7 +65,7 @@ Each loaf either meets the standard (success) or does not (failure). The loaves 
 
 P(X = x) = C(n, x) · pˣ · qⁿ⁻ˣ, where q = 1 − p = 0.10 (Illowsky et al., 2023, Section 4.3).
 
-The Labate (n.d.) table lists cumulative probabilities only up to p = 0.5. I therefore also used Y = n − X, the number of loaves that fail, which follows B(n, 0.10), to confirm each answer from the table.
+Because the Labate (n.d.) table stops at p = 0.5, I confirmed each answer with the number of failing loaves, Y = n − X ~ B(n, 0.10).
 
 ### a. Exactly 10 of 12 loaves meet the standard
 
@@ -99,7 +99,9 @@ P(X ≥ 8) = 0.1937 + 0.3874 + 0.3487 = **0.9298**
 
 [FIGURE figures/fig1_binomial_n10.png]
 
-There is a **93.0%** chance that at least 8 of 10 loaves pass. If tests often show fewer than 8 passing loaves, the 90% success rate is probably overstated, and FreshMart should review its baking process.
+There is a **93.0%** chance that at least 8 of 10 loaves pass, so fewer than 8 (7.0%) would be unusual and should trigger a review of the baking process.
+
+**If the full sample of 12 was intended:** P(X ≥ 8) = P(Y ≤ 4) = **0.9957** from the n = 12, p = 0.10 row (Labate, n.d.), which matches the sum of P(X = 8) through P(X = 12).
 
 ## References
 
