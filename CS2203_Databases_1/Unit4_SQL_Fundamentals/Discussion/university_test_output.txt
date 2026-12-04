@@ -1,0 +1,11 @@
+--------------
+INSERT INTO Enrollments VALUES (2,2,'Enrolled',105,'A')
+--------------
+
+ERROR 4025 (23000) at line 36: CONSTRAINT `Enrollments.NumericGrade` failed for `university_db`.`Enrollments`
++-----------+----------+------+
+| FirstName | LastName | Age  |
++-----------+----------+------+
+| José      | Muñoz    |   28 |
+| Amina     | Otieno   |   23 |
++-----------+----------+------+
