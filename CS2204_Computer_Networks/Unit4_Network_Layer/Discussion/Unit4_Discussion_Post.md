@@ -6,7 +6,7 @@
 
 ## Evaluating Congestion Control Methods
 
-Congestion control methods are either open-loop, which prevent congestion before it starts, or closed-loop, which react once it appears. On a campus, open-loop tools fit traffic we can predict. A token bucket gives each class an average rate plus a burst allowance (Dordal, 2023, Section 24.1), so a building link can cap backup or file-sharing traffic while still letting a quick download burst through. Packets marked with DiffServ Expedited Forwarding get priority for VoIP and lecture video, which need low delay more than high bandwidth (Dordal, 2023, Section 25.7.1). The limit of open-loop control is that its settings are fixed, so a surprise event, such as a large live-streamed seminar, can still exceed them.
+Congestion control methods are either open-loop, which prevent congestion before it starts, or closed-loop, which react once it appears (Engineering Wing, 2022). On a campus, open-loop tools fit traffic we can predict. A token bucket gives each class an average rate plus a burst allowance (Dordal, 2023, Section 24.1), so a building link can cap backup or file-sharing traffic while still letting a quick download burst through. Packets marked with DiffServ Expedited Forwarding get priority for VoIP and lecture video, which need low delay more than high bandwidth (Dordal, 2023, Section 25.7.1). The limit of open-loop control is that its settings are fixed, so a surprise event, such as a large live-streamed seminar, can still exceed them.
 
 TCP's additive increase, multiplicative decrease (AIMD) cuts the window in half when it detects a loss, then grows it again by one segment per round trip (Dordal, 2023, Section 19.1). This adjusts to class-hour peaks automatically, but only after losses have already slowed users down. A campus needs both: shaping for known demand and feedback for surprises.
 
@@ -29,3 +29,5 @@ Should a campus combine OSPF cost tuning with QoS marking for video and VoIP, or
 ## References
 
 Dordal, P. L. (2023). *An introduction to computer networks* (2nd ed.). http://intronetworks.cs.luc.edu/current2/html/index.html
+
+Engineering Wing. (2022, May 11). *Lec05- Network layer performance (Part-3); Open loop and closed loop congestion control | CN* [Video]. YouTube. https://www.youtube.com/watch?v=KCTQmtWg82Q
