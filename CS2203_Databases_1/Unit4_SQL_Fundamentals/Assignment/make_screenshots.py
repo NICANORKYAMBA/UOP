@@ -5,8 +5,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).parent
-FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 15)
-BOLD = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 15)
+FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 30)
+BOLD = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 30)
 
 def statements(sql):
     sql = "\n".join(l for l in sql.splitlines() if not l.strip().startswith("--"))
@@ -30,26 +30,26 @@ def session(stmts):
         res = "\n".join(x for x in res.splitlines() if x.strip() != "Bye").strip("\n")
         for r in res.splitlines():
             kind = "err" if r.startswith("ERROR") else "out"
-            while kind == "err" and len(r) > 110:
-                lines.append((kind, r[:110])); r = "    " + r[110:]
+            while kind == "err" and len(r) > 80:
+                lines.append((kind, r[:80])); r = "    " + r[80:]
             lines.append((kind, r))
         lines.append(("out", ""))
     return lines
 
 def render(lines, name, title):
-    w = max(len(t) for _, t in lines) * 9 + 40
-    h = len(lines) * 20 + 60
-    img = Image.new("RGB", (max(w, 700), h), "#1e1e1e")
+    w = max(len(t) for _, t in lines) * 18 + 80
+    h = len(lines) * 40 + 120
+    img = Image.new("RGB", (max(w, 1400), h), "#1e1e1e")
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, img.width, 30], fill="#3c3c3c")
+    d.rectangle([0, 0, img.width, 60], fill="#3c3c3c")
     for i, c in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
-        d.ellipse([12 + i * 20, 9, 24 + i * 20, 21], fill=c)
-    d.text((90, 7), title, font=FONT, fill="#d0d0d0")
-    y = 42
+        d.ellipse([24 + i * 40, 18, 48 + i * 40, 42], fill=c)
+    d.text((180, 14), title, font=FONT, fill="#d0d0d0")
+    y = 84
     for kind, t in lines:
         colour = {"prompt": "#9cdcfe", "out": "#e6e6e6", "err": "#ff6b6b"}[kind]
-        d.text((20, y), t, font=BOLD if kind == "prompt" else FONT, fill=colour)
-        y += 20
+        d.text((40, y), t, font=BOLD if kind == "prompt" else FONT, fill=colour)
+        y += 40
     img.save(HERE / "figures" / name)
 
 lines = (HERE / "library_system.sql").read_text().splitlines()

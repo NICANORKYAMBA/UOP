@@ -3,14 +3,14 @@ DELETE FROM Members WHERE MemberID = 2
 --------------
 
 ERROR 1451 (23000) at line 92: Cannot delete or update a parent row: a foreign key constraint fails (`library_db`.`Loans`, CONSTRAINT `fk_loan_member` FOREIGN KEY (`MemberID`) REFERENCES `Members` (`MemberID`))
-+---------------+------------------------------------------+---------------+------------------+----------+
-| ISBN          | Title                                    | Author        | Genre            | Quantity |
-+---------------+------------------------------------------+---------------+------------------+----------+
-| 9780135928615 | Computer Networking: A Top-Down Approach | James Kurose  | Computer Science |        3 |
-| 9780141439518 | Pride and Prejudice                      | Jane Austen   | Classic Fiction  |        4 |
-| 9780262046305 | Introduction to Algorithms               | Thomas Cormen | Computer Science |        2 |
-| 9780439708180 | Harry Potter and the Sorcerer's Stone    | J. K. Rowling | Fantasy          |        5 |
-+---------------+------------------------------------------+---------------+------------------+----------+
++---------------+----------------------------+-----------------+-----------+----------+
+| ISBN          | Title                      | Author          | Genre     | Quantity |
++---------------+----------------------------+-----------------+-----------+----------+
+| 9780078022159 | Database System Concepts   | A. Silberschatz | Computing |        3 |
+| 9780141439518 | Pride and Prejudice        | Jane Austen     | Classic   |        4 |
+| 9780262046305 | Introduction to Algorithms | Thomas Cormen   | Computing |        2 |
+| 9780385474542 | Things Fall Apart          | Chinua Achebe   | Fiction   |        5 |
++---------------+----------------------------+-----------------+-----------+----------+
 +----------+---------------+---------------------------+---------------+
 | MemberID | Name          | Email                     | Phone         |
 +----------+---------------+---------------------------+---------------+
@@ -21,32 +21,32 @@ ERROR 1451 (23000) at line 92: Cannot delete or update a parent row: a foreign k
 +--------+----------+---------------+------------+------------+
 | LoanID | MemberID | ISBN          | LoanDate   | ReturnDate |
 +--------+----------+---------------+------------+------------+
-|      1 |        1 | 9780135928615 | 2026-11-20 | 2026-11-30 |
+|      1 |        1 | 9780078022159 | 2026-11-20 | 2026-11-30 |
 |      2 |        1 | 9780262046305 | 2026-12-01 | NULL       |
-|      3 |        2 | 9780439708180 | 2026-12-02 | NULL       |
+|      3 |        2 | 9780385474542 | 2026-12-02 | NULL       |
 +--------+----------+---------------+------------+------------+
-+--------------+---------------+------------------------------------------+---------------+------------------+------------+------------+
-| Name         | ISBN          | Title                                    | Author        | Genre            | LoanDate   | ReturnDate |
-+--------------+---------------+------------------------------------------+---------------+------------------+------------+------------+
-| Amina Otieno | 9780135928615 | Computer Networking: A Top-Down Approach | James Kurose  | Computer Science | 2026-11-20 | 2026-11-30 |
-| Amina Otieno | 9780262046305 | Introduction to Algorithms               | Thomas Cormen | Computer Science | 2026-12-01 | NULL       |
-+--------------+---------------+------------------------------------------+---------------+------------------+------------+------------+
-+---------------+------------------------------------------+---------------+------------------+----------+
-| ISBN          | Title                                    | Author        | Genre            | Quantity |
-+---------------+------------------------------------------+---------------+------------------+----------+
-| 9780135928615 | Computer Networking: A Top-Down Approach | James Kurose  | Computer Science |        3 |
-| 9780141439518 | Pride and Prejudice                      | Jane Austen   | Classic Fiction  |        4 |
-| 9780262046305 | Introduction to Algorithms               | Thomas Cormen | Computer Science |        4 |
-| 9780439708180 | Harry Potter and the Sorcerer's Stone    | J. K. Rowling | Fantasy          |        5 |
-+---------------+------------------------------------------+---------------+------------------+----------+
-+---------------+------------------------------------------+---------------+------------------+----------+
-| ISBN          | Title                                    | Author        | Genre            | Quantity |
-+---------------+------------------------------------------+---------------+------------------+----------+
-| 9780135928615 | Computer Networking: A Top-Down Approach | James Kurose  | Computer Science |        3 |
-| 9780141439518 | Pride and Prejudice                      | Jane Austen   | Classic Fiction  |        4 |
-| 9780262046305 | Introduction to Algorithms               | Thomas Cormen | Computer Science |        4 |
-| 9780439708180 | Harry Potter and the Sorcerer's Stone    | J. K. Rowling | Fantasy          |        5 |
-+---------------+------------------------------------------+---------------+------------------+----------+
++---------------+----------------------------+-----------------+-----------+------------+------------+
+| ISBN          | Title                      | Author          | Genre     | LoanDate   | ReturnDate |
++---------------+----------------------------+-----------------+-----------+------------+------------+
+| 9780078022159 | Database System Concepts   | A. Silberschatz | Computing | 2026-11-20 | 2026-11-30 |
+| 9780262046305 | Introduction to Algorithms | Thomas Cormen   | Computing | 2026-12-01 | NULL       |
++---------------+----------------------------+-----------------+-----------+------------+------------+
++---------------+----------------------------+-----------------+-----------+----------+
+| ISBN          | Title                      | Author          | Genre     | Quantity |
++---------------+----------------------------+-----------------+-----------+----------+
+| 9780078022159 | Database System Concepts   | A. Silberschatz | Computing |        3 |
+| 9780141439518 | Pride and Prejudice        | Jane Austen     | Classic   |        4 |
+| 9780262046305 | Introduction to Algorithms | Thomas Cormen   | Computing |        4 |
+| 9780385474542 | Things Fall Apart          | Chinua Achebe   | Fiction   |        5 |
++---------------+----------------------------+-----------------+-----------+----------+
++---------------+----------------------------+-----------------+-----------+----------+
+| ISBN          | Title                      | Author          | Genre     | Quantity |
++---------------+----------------------------+-----------------+-----------+----------+
+| 9780078022159 | Database System Concepts   | A. Silberschatz | Computing |        3 |
+| 9780141439518 | Pride and Prejudice        | Jane Austen     | Classic   |        4 |
+| 9780262046305 | Introduction to Algorithms | Thomas Cormen   | Computing |        4 |
+| 9780385474542 | Things Fall Apart          | Chinua Achebe   | Fiction   |        5 |
++---------------+----------------------------+-----------------+-----------+----------+
 +----------+--------------+--------------------------+---------------+
 | MemberID | Name         | Email                    | Phone         |
 +----------+--------------+--------------------------+---------------+
@@ -56,7 +56,7 @@ ERROR 1451 (23000) at line 92: Cannot delete or update a parent row: a foreign k
 +--------+----------+---------------+------------+------------+
 | LoanID | MemberID | ISBN          | LoanDate   | ReturnDate |
 +--------+----------+---------------+------------+------------+
-|      1 |        1 | 9780135928615 | 2026-11-20 | 2026-11-30 |
+|      1 |        1 | 9780078022159 | 2026-11-20 | 2026-11-30 |
 |      2 |        1 | 9780262046305 | 2026-12-01 | NULL       |
-|      3 |        2 | 9780439708180 | 2026-12-02 | NULL       |
+|      3 |        2 | 9780385474542 | 2026-12-02 | NULL       |
 +--------+----------+---------------+------------+------------+

@@ -47,10 +47,10 @@ CREATE TABLE Loans (
 -- 2. DML: insert sample records
 -- Four books in the catalogue.
 INSERT INTO Books (ISBN, Title, Author, Genre, Quantity) VALUES
-    ('9780135928615', 'Computer Networking: A Top-Down Approach', 'James Kurose', 'Computer Science', 3),
-    ('9780262046305', 'Introduction to Algorithms', 'Thomas Cormen', 'Computer Science', 2),
-    ('9780439708180', 'Harry Potter and the Sorcerer''s Stone', 'J. K. Rowling', 'Fantasy', 5),
-    ('9780141439518', 'Pride and Prejudice', 'Jane Austen', 'Classic Fiction', 4);
+    ('9780078022159', 'Database System Concepts', 'A. Silberschatz', 'Computing', 3),
+    ('9780262046305', 'Introduction to Algorithms', 'Thomas Cormen', 'Computing', 2),
+    ('9780385474542', 'Things Fall Apart', 'Chinua Achebe', 'Fiction', 5),
+    ('9780141439518', 'Pride and Prejudice', 'Jane Austen', 'Classic', 4);
 
 -- Three members; IDs 1 to 3 are assigned automatically.
 INSERT INTO Members (Name, Email, Phone) VALUES
@@ -60,9 +60,9 @@ INSERT INTO Members (Name, Email, Phone) VALUES
 
 -- Three loans; NULL ReturnDate means the book is still out.
 INSERT INTO Loans (MemberID, ISBN, LoanDate, ReturnDate) VALUES
-    (1, '9780135928615', '2026-11-20', '2026-11-30'),
+    (1, '9780078022159', '2026-11-20', '2026-11-30'),
     (1, '9780262046305', '2026-12-01', NULL),
-    (2, '9780439708180', '2026-12-02', NULL);
+    (2, '9780385474542', '2026-12-02', NULL);
 
 -- Display every record in the three tables.
 SELECT * FROM Books;
@@ -70,13 +70,13 @@ SELECT * FROM Members;
 SELECT * FROM Loans;
 
 -- 3. Retrieve all books borrowed by one member
--- JOINs add book and member details to each loan; WHERE picks member 1.
-SELECT m.Name, b.ISBN, b.Title, b.Author, b.Genre,
+-- The JOIN adds full book details to each loan; WHERE keeps member 1
+-- (Amina), and ORDER BY lists her loans from oldest to newest.
+SELECT b.ISBN, b.Title, b.Author, b.Genre,
        l.LoanDate, l.ReturnDate
-FROM   Loans   AS l
-JOIN   Books   AS b ON b.ISBN     = l.ISBN
-JOIN   Members AS m ON m.MemberID = l.MemberID
-WHERE  m.MemberID = 1
+FROM   Loans AS l
+JOIN   Books AS b ON b.ISBN = l.ISBN
+WHERE  l.MemberID = 1
 ORDER  BY l.LoanDate;
 
 -- 4. Update the quantity of one book
