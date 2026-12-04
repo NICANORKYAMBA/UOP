@@ -41,6 +41,10 @@ JOBS = [
      "Unit3_Data_Link_Layer/Discussion/Unit3_Discussion_Post.docx", False, "December 2, 2026"),
     ("Unit3_Data_Link_Layer/Assignment/Unit3_Assignment_Activity.md",
      "Unit3_Data_Link_Layer/Assignment/Unit3_Assignment_Activity.docx", True, "December 2, 2026"),
+    ("Unit4_Network_Layer/Discussion/Unit4_Discussion_Post.md",
+     "Unit4_Network_Layer/Discussion/Unit4_Discussion_Post.docx", False, "December 9, 2026"),
+    ("Unit4_Network_Layer/Assignment/Unit4_Assignment_Activity.md",
+     "Unit4_Network_Layer/Assignment/Unit4_Assignment_Activity.docx", True, "December 9, 2026"),
 ]
 
 URL = re.compile(r"(https?://\S+)")
