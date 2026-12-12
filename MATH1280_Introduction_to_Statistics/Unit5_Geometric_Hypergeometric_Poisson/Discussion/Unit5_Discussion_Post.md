@@ -23,6 +23,8 @@ where:
 
 ## Calculation Steps
 
+Substituting x = 6 and λ = 4: P(X = 6) = (e^(−4) × 4^6) / 6!
+
 Step 1: e^(−4) = 0.0183156
 
 Step 2: 4^6 = 4 × 4 × 4 × 4 × 4 × 4 = 4,096
@@ -35,7 +37,7 @@ Step 5: divide by 6!: 75.0209 / 720 = 0.1042
 
 **P(X = 6) ≈ 0.1042**
 
-I checked the answer with cumulative probabilities: P(X ≤ 6) − P(X ≤ 5) = 0.8893 − 0.7851 = 0.1042, which matches. In a calculator such as the TI-83 this is poissonpdf(4, 6), as shown in the course text (Illowsky et al., 2023, Section 4.6).
+I checked the answer with cumulative probabilities: P(X ≤ 6) − P(X ≤ 5) = 0.8893 − 0.7851 = 0.1042, which matches. In a calculator such as the TI-83, this is poissonpdf(4, 6), as shown in the course text (Illowsky et al., 2023, Section 4.6).
 
 ## Interpretation
 
