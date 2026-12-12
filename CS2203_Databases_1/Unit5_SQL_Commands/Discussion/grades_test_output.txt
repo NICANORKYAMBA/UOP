@@ -1,0 +1,184 @@
+--------------
+DROP DATABASE IF EXISTS uni_db
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+--------------
+CREATE DATABASE uni_db
+--------------
+
+Query OK, 1 row affected
+
+--------------
+CREATE TABLE Students (
+    StudentID   INT AUTO_INCREMENT PRIMARY KEY,
+    StudentName VARCHAR(100) NOT NULL
+)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE Courses (
+    CourseID   VARCHAR(10) PRIMARY KEY,
+    CourseName VARCHAR(100) NOT NULL
+)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE Grades (
+    StudentID INT NOT NULL,
+    CourseID  VARCHAR(10) NOT NULL,
+    Semester  CHAR(7) NOT NULL,
+    Grade     DECIMAL(5,2) CHECK (Grade BETWEEN 0 AND 100),
+    PRIMARY KEY (StudentID, CourseID, Semester),
+    FOREIGN KEY (StudentID) REFERENCES Students (StudentID),
+    FOREIGN KEY (CourseID) REFERENCES Courses (CourseID) ON DELETE CASCADE
+)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO Students (StudentName) VALUES ('Amina'), ('Brian'), ('Chloe')
+--------------
+
+Query OK, 3 rows affected
+Records: 3  Duplicates: 0  Warnings: 0
+
+--------------
+INSERT INTO Courses VALUES ('CS1101', 'Programming Fundamentals'), ('CS1102', 'Legacy Pascal')
+--------------
+
+Query OK, 2 rows affected
+Records: 2  Duplicates: 0  Warnings: 0
+
+--------------
+INSERT INTO Grades VALUES
+    (1, 'CS1101', '2025-T1', 88.50), (2, 'CS1101', '2025-T1', 72.00),
+    (1, 'CS1102', '2024-T3', 91.00), (3, 'CS1102', '2024-T3', 65.00)
+--------------
+
+Query OK, 4 rows affected
+Records: 4  Duplicates: 0  Warnings: 0
+
+--------------
+ALTER TABLE Grades ADD COLUMN Credits TINYINT NOT NULL
+--------------
+
+Query OK, 0 rows affected
+Records: 0  Duplicates: 0  Warnings: 0
+
+--------------
+SELECT StudentID, CourseID, Credits FROM Grades
+--------------
+
++-----------+----------+---------+
+| StudentID | CourseID | Credits |
++-----------+----------+---------+
+|         1 | CS1101   |       0 |
+|         1 | CS1102   |       0 |
+|         2 | CS1101   |       0 |
+|         3 | CS1102   |       0 |
++-----------+----------+---------+
+4 rows in set
+
+--------------
+START TRANSACTION
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+UPDATE Grades SET Grade = 75.00
+--------------
+
+Query OK, 4 rows affected
+Rows matched: 4  Changed: 4  Warnings: 0
+
+--------------
+SELECT StudentID, CourseID, Grade FROM Grades
+--------------
+
++-----------+----------+-------+
+| StudentID | CourseID | Grade |
++-----------+----------+-------+
+|         1 | CS1101   | 75.00 |
+|         1 | CS1102   | 75.00 |
+|         2 | CS1101   | 75.00 |
+|         3 | CS1102   | 75.00 |
++-----------+----------+-------+
+4 rows in set
+
+--------------
+ROLLBACK
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT StudentID, CourseID, Grade FROM Grades
+--------------
+
++-----------+----------+-------+
+| StudentID | CourseID | Grade |
++-----------+----------+-------+
+|         1 | CS1101   | 88.50 |
+|         1 | CS1102   | 91.00 |
+|         2 | CS1101   | 72.00 |
+|         3 | CS1102   | 65.00 |
++-----------+----------+-------+
+4 rows in set
+
+--------------
+UPDATE Grades SET Grade = 78.00
+WHERE StudentID = 2 AND CourseID = 'CS1101' AND Semester = '2025-T1'
+--------------
+
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+
+--------------
+SELECT COUNT(*) AS GradesBefore FROM Grades
+--------------
+
++--------------+
+| GradesBefore |
++--------------+
+|            4 |
++--------------+
+1 row in set
+
+--------------
+DELETE FROM Courses WHERE CourseID = 'CS1102'
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SELECT COUNT(*) AS GradesAfter FROM Grades
+--------------
+
++-------------+
+| GradesAfter |
++-------------+
+|           2 |
++-------------+
+1 row in set
+
+--------------
+SELECT StudentID, AVG(Grade) AS Average FROM Grades GROUP BY StudentID
+--------------
+
++-----------+-----------+
+| StudentID | Average   |
++-----------+-----------+
+|         1 | 88.500000 |
+|         2 | 78.000000 |
++-----------+-----------+
+2 rows in set
+
+Bye

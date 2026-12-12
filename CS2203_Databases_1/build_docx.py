@@ -45,6 +45,10 @@ JOBS = [
      "Unit4_SQL_Fundamentals/Assignment/Unit4_Programming_Assignment.docx", True, "December 9, 2026"),
     ("Unit4_SQL_Fundamentals/Discussion/Unit4_Discussion_Post.md",
      "Unit4_SQL_Fundamentals/Discussion/Unit4_Discussion_Post.docx", False, "December 9, 2026"),
+    ("Unit5_SQL_Commands/Assignment/Unit5_Programming_Assignment.md",
+     "Unit5_SQL_Commands/Assignment/Unit5_Programming_Assignment.docx", True, "December 16, 2026"),
+    ("Unit5_SQL_Commands/Discussion/Unit5_Discussion_Post.md",
+     "Unit5_SQL_Commands/Discussion/Unit5_Discussion_Post.docx", False, "December 16, 2026"),
 ]
 
 URL = re.compile(r"(https?://\S+)")
@@ -324,6 +328,9 @@ def build(src, out, title_page, due):
                 head(doc, text, level=1)
                 in_refs = True
             else:
+                if in_refs and level == 2:  # e.g. an Appendix after the references
+                    doc.add_page_break()
+                    in_refs = False
                 head(doc, text, level=1 if level == 2 else 2)
         elif kind == "code":
             mono(doc, data)

@@ -1,0 +1,95 @@
+--------------
+DROP TABLE Authors
+--------------
+
+ERROR 1451 (23000) at line 129: Cannot delete or update a parent row: a foreign key constraint fails
++-----------+-------------+
+| TableName | RecordCount |
++-----------+-------------+
+| Authors   |           5 |
+| Books     |          10 |
+| Members   |          20 |
+| Loans     |           8 |
++-----------+-------------+
++----------+--------------------------+-------------+-----------+
+| AuthorID | Name                     | Nationality | BirthYear |
++----------+--------------------------+-------------+-----------+
+|        1 | Chinua Achebe            | Nigerian    |      1930 |
+|        2 | Ngugi wa Thiong'o        | Kenyan      |      1938 |
+|        3 | Chimamanda Ngozi Adichie | Nigerian    |      1977 |
+|        4 | Jane Austen              | British     |      1775 |
+|        5 | George Orwell            | British     |      1903 |
++----------+--------------------------+-------------+-----------+
++---------------+----------------------+----------+------------+----------+
+| ISBN          | Title                | AuthorID | Genre      | Quantity |
++---------------+----------------------+----------+------------+----------+
+| 9780000001016 | Things Fall Apart    |        1 | Fiction    |        5 |
+| 9780000001023 | Arrow of God         |        1 | Fiction    |        2 |
+| 9780000002013 | Weep Not, Child      |        2 | Fiction    |        4 |
+| 9780000002020 | A Grain of Wheat     |        2 | Fiction    |        3 |
+| 9780000003010 | Purple Hibiscus      |        3 | Fiction    |        3 |
+| 9780000003027 | Half of a Yellow Sun |        3 | Historical |        2 |
+| 9780000004017 | Pride and Prejudice  |        4 | Classic    |        4 |
+| 9780000004024 | Emma                 |        4 | Classic    |        2 |
+| 9780000005014 | Nineteen Eighty-Four |        5 | Dystopian  |        6 |
+| 9780000005021 | Animal Farm          |        5 | Satire     |        5 |
++---------------+----------------------+----------+------------+----------+
++----------+-----------------+-----------------------------+---------------+
+| MemberID | Name            | Email                       | Phone         |
++----------+-----------------+-----------------------------+---------------+
+|        1 | Amina Otieno    | amina.otieno@example.com    | +254700111201 |
+|        2 | Brian Mwangi    | brian.mwangi@example.com    | +254700111202 |
+|        3 | Chloe Wanjiru   | chloe.wanjiru@example.com   | +254700111203 |
+|        4 | David Kiprop    | david.kiprop@example.com    | +254700111204 |
+|        5 | Esther Achieng  | esther.achieng@example.com  | +254700111205 |
+|        6 | Felix Mutua     | felix.mutua@example.com     | +254700111206 |
+|        7 | Grace Njeri     | grace.njeri@example.com     | +254700111207 |
+|        8 | Hassan Abdi     | hassan.abdi@example.com     | +254700111208 |
+|        9 | Irene Chebet    | irene.chebet@example.com    | +254700111209 |
+|       10 | James Ouma      | james.ouma@example.com      | +254700111210 |
+|       11 | Kevin Kamau     | kevin.kamau@example.com     | +254700111211 |
+|       12 | Lucy Wambui     | lucy.wambui@example.com     | +254700111212 |
+|       13 | Moses Kiptoo    | moses.kiptoo@example.com    | +254700111213 |
+|       14 | Nancy Akinyi    | nancy.akinyi@example.com    | +254700111214 |
+|       15 | Peter Njoroge   | peter.njoroge@example.com   | +254700111215 |
+|       16 | Rose Nduta      | rose.nduta@example.com      | +254700111216 |
+|       17 | Samuel Langat   | samuel.langat@example.com   | +254700111217 |
+|       18 | Tabitha Muthoni | tabitha.muthoni@example.com | +254700111218 |
+|       19 | Victor Odhiambo | victor.odhiambo@example.com | +254700111219 |
+|       20 | Winnie Jeptoo   | winnie.jeptoo@example.com   | +254700111220 |
++----------+-----------------+-----------------------------+---------------+
++---------------+-------------------+---------+----------+
+| ISBN          | Title             | Genre   | Quantity |
++---------------+-------------------+---------+----------+
+| 9780000001023 | Arrow of God      | Fiction |        2 |
+| 9780000001016 | Things Fall Apart | Fiction |        5 |
++---------------+-------------------+---------+----------+
++----------------------+
+| Tables_in_library_db |
++----------------------+
+| Books                |
+| Loans                |
+| Members              |
++----------------------+
++----------+--------------+
+| MemberID | Name         |
++----------+--------------+
+|        1 | Amina Otieno |
+|        4 | David Kiprop |
+|        9 | Irene Chebet |
++----------+--------------+
++----------------+--------------+------+-----+----------+----------------+
+| Field          | Type         | Null | Key | Default  | Extra          |
++----------------+--------------+------+-----+----------+----------------+
+| MemberID       | int(11)      | NO   | PRI | NULL     | auto_increment |
+| Name           | varchar(100) | NO   |     | NULL     |                |
+| Email          | varchar(255) | NO   | UNI | NULL     |                |
+| Phone          | varchar(20)  | YES  |     | NULL     |                |
+| MembershipType | varchar(10)  | NO   |     | Standard |                |
++----------------+--------------+------+-----+----------+----------------+
++----------------+---------+
+| MembershipType | Members |
++----------------+---------+
+| Standard       |      17 |
+| Student        |       3 |
++----------------+---------+
