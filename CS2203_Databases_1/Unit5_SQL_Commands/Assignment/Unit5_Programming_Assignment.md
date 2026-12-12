@@ -20,7 +20,7 @@ A new table is only useful if it connects to the rest of the schema. I therefore
 
 ## b. Inserting Sample Data
 
-INSERT is a Data Manipulation Language (DML) command that adds rows to a table (Vidhya et al., 2016, pp. 90-91). I inserted 5 authors, 10 books (two per author), 20 members, and 8 loans, with each statement adding all rows for one table. Figures 2 to 4 show every INSERT being executed and MariaDB confirming the number of rows affected. The loans are needed for the borrowing query in part c, and Amina borrows Things Fall Apart twice to test duplicate handling. The count query in Figure 4 confirms the required totals, and Figures 5 and 6 list the stored rows.
+INSERT is a Data Manipulation Language (DML) command that adds rows to a table (Vidhya et al., 2016, pp. 90-91; Yadav, 2022). I inserted 5 authors, 10 books (two per author), 20 members, and 8 loans, with each statement adding all rows for one table. Figures 2 to 4 show every INSERT being executed and MariaDB confirming the number of rows affected. The loans are needed for the borrowing query in part c, and Amina borrows Things Fall Apart twice to test duplicate handling. The count query in Figure 4 confirms the required totals, and Figures 5 and 6 list the stored rows.
 
 **Figure 2**
 
@@ -56,7 +56,7 @@ INSERT is a Data Manipulation Language (DML) command that adds rows to a table (
 
 ### Books by a specific author
 
-The query joins Books to Authors on AuthorID and filters on the author's name. It returns both of Chinua Achebe's books. Filtering on Authors.Name rather than on the free-text Books.Author column avoids missed matches caused by spelling differences.
+SELECT retrieves rows, and its WHERE clause keeps only those that meet a condition (Vidhya et al., 2016, pp. 93-95). The query joins Books to Authors on AuthorID and filters on the author's name. It returns both of Chinua Achebe's books. Filtering on Authors.Name rather than on the free-text Books.Author column avoids missed matches caused by spelling differences.
 
 **Figure 7**
 
@@ -76,7 +76,7 @@ DROP TABLE removes a table's structure and all of its data permanently (Peterson
 
 ### Members who borrowed a specific book
 
-This query joins Members, Loans, and Books and filters on the title Things Fall Apart. Because Amina borrowed it twice, SELECT DISTINCT is used so that each borrower is listed once. The result is three members: Amina, David, and Irene.
+This query joins Members, Loans, and Books and filters on the title Things Fall Apart. Because Amina borrowed it twice, SELECT DISTINCT is used so that each borrower is listed once, since DISTINCT removes duplicate rows from a result (MariaDB, n.d.-c). The result is three members: Amina, David, and Irene.
 
 **Figure 9**
 
@@ -86,7 +86,7 @@ This query joins Members, Loans, and Books and filters on the title Things Fall 
 
 ### Adding MembershipType to Members
 
-ALTER TABLE ... ADD COLUMN adds the new attribute without recreating the table (Peterson, 2023). Because Members already had 20 rows, I declared the column NOT NULL with DEFAULT 'Standard', so existing members received a valid value immediately. A CHECK constraint limits the column to Standard, Student, or Premium. I chose VARCHAR with CHECK over the MySQL-specific ENUM type because it behaves the same way in other database systems. An UPDATE then moved three members to the Student type, and the grouped count confirms 17 Standard and 3 Student members.
+ALTER TABLE ... ADD COLUMN adds the new attribute without recreating the table (Peterson, 2023). Because Members already had 20 rows, I declared the column NOT NULL with DEFAULT 'Standard', so existing members received a valid value immediately (MariaDB, n.d.-a). A CHECK constraint limits the column to Standard, Student, or Premium, and UPDATE changes existing rows that match a WHERE condition (Vidhya et al., 2016, pp. 92-93). I chose VARCHAR with CHECK over the MySQL-specific ENUM type because it behaves the same way in other database systems. An UPDATE then moved three members to the Student type, and the grouped count confirms 17 Standard and 3 Student members.
 
 **Figure 10**
 
@@ -99,6 +99,8 @@ ALTER TABLE ... ADD COLUMN adds the new attribute without recreating the table (
 MariaDB. (n.d.-a). *ALTER TABLE*. MariaDB documentation. https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
 
 MariaDB. (n.d.-b). *DROP TABLE*. MariaDB documentation. https://mariadb.com/docs/server/reference/sql-statements/data-definition/drop/drop-table
+
+MariaDB. (n.d.-c). *SELECT*. MariaDB documentation. https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/select
 
 Peterson, R. (2023, December 26). *MySQL - ALTER, DROP, RENAME, MODIFY*. Guru99. https://www.guru99.com/alter-drop-rename.html
 
