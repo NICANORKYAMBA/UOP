@@ -43,6 +43,10 @@ JOBS = [
      "Unit3_Probability_Topics/Assignment/Unit3_Assignment_Activity.docx", True, "December 2, 2026"),
     ("Unit4_Discrete_Random_Variables/Assignment/Unit4_Assignment_Activity.md",
      "Unit4_Discrete_Random_Variables/Assignment/Unit4_Assignment_Activity.docx", True, "December 9, 2026"),
+    ("Unit5_Geometric_Hypergeometric_Poisson/Assignment/Unit5_Assignment_Activity.md",
+     "Unit5_Geometric_Hypergeometric_Poisson/Assignment/Unit5_Assignment_Activity.docx", True, "December 16, 2026"),
+    ("Unit5_Geometric_Hypergeometric_Poisson/Discussion/Unit5_Discussion_Post.md",
+     "Unit5_Geometric_Hypergeometric_Poisson/Discussion/Unit5_Discussion_Post.docx", False, "December 16, 2026"),
 ]
 
 URL = re.compile(r"(https?://\S+)")
