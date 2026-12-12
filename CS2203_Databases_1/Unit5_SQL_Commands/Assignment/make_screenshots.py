@@ -25,12 +25,7 @@ def session(stmts):
     lines = []
     for s in stmts:
         body = s.splitlines()
-        if body[0].startswith("INSERT"):      # long value lists are shown in the script listing
-            k = next(i for i, l in enumerate(body) if l.rstrip().endswith("VALUES"))
-            n = len(body) - k - 1
-            shown = body[:k + 1] + [f"... {n} rows of sample values ..."]
-        else:
-            shown = body
+        shown = body
         lines.append(("prompt", "MariaDB [library_db]> " + shown[0].strip() + (";" if len(shown) == 1 else "")))
         for i, b in enumerate(shown[1:], 1):
             lines.append(("prompt", "    -> " + b.strip() + (";" if i == len(shown) - 1 else "")))
@@ -75,11 +70,13 @@ a = statements(section("-- a.", "-- b."))
 b = statements(section("-- b.", "-- c1."))
 title = "nicanor@kali: mariadb library_db (MariaDB 10.11)"
 render(session(a + ["DESCRIBE Authors"]), "fig1_authors_schema.png", title)
-render(session(b[:5]), "fig2_insert_counts.png", title)
-render(session(b[5:7]), "fig3_authors_books.png", title)
-render(session(b[7:]), "fig4_members.png", title)
-render(session(statements(section("-- c1.", "-- c2."))), "fig5_books_by_author.png", title)
-render(session(statements(section("-- c2.", "-- c3."))), "fig6_drop_authors.png", title)
-render(session(statements(section("-- c3.", "-- c4."))), "fig7_members_borrowed.png", title)
-render(session(statements(section("-- c4."))), "fig8_alter_members.png", title)
+render(session(b[:2]), "fig2_insert_authors_books.png", title)
+render(session(b[2:3]), "fig3_insert_members.png", title)
+render(session(b[3:5]), "fig4_insert_loans_counts.png", title)
+render(session(b[5:7]), "fig5_authors_books.png", title)
+render(session(b[7:]), "fig6_members.png", title)
+render(session(statements(section("-- c1.", "-- c2."))), "fig7_books_by_author.png", title)
+render(session(statements(section("-- c2.", "-- c3."))), "fig8_drop_authors.png", title)
+render(session(statements(section("-- c3.", "-- c4."))), "fig9_members_borrowed.png", title)
+render(session(statements(section("-- c4."))), "fig10_alter_members.png", title)
 print("done")

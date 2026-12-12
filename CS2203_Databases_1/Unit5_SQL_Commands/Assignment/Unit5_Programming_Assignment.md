@@ -20,25 +20,37 @@ A new table is only useful if it connects to the rest of the schema. I therefore
 
 ## b. Inserting Sample Data
 
-INSERT is a Data Manipulation Language (DML) command that adds rows to a table (Vidhya et al., 2016, pp. 90-91). I inserted 5 authors, 10 books (two per author), 20 members, and 8 loans. The loans are needed for the borrowing query in part c, and Amina borrows Things Fall Apart twice to test duplicate handling. The count query in Figure 2 confirms the required totals, and Figures 3 and 4 show every inserted row.
+INSERT is a Data Manipulation Language (DML) command that adds rows to a table (Vidhya et al., 2016, pp. 90-91). I inserted 5 authors, 10 books (two per author), 20 members, and 8 loans, with each statement adding all rows for one table. Figures 2 to 4 show every INSERT being executed and MariaDB confirming the number of rows affected. The loans are needed for the borrowing query in part c, and Amina borrows Things Fall Apart twice to test duplicate handling. The count query in Figure 4 confirms the required totals, and Figures 5 and 6 list the stored rows.
 
 **Figure 2**
 
-*Inserting the Records and Counting Rows in Each Table*
+*Inserting 5 Authors and 10 Books*
 
-[FIGURE figures/fig2_insert_counts.png]
+[FIGURE figures/fig2_insert_authors_books.png]
 
 **Figure 3**
 
-*All Authors and Books*
+*Inserting 20 Members*
 
-[FIGURE figures/fig3_authors_books.png]
+[FIGURE figures/fig3_insert_members.png]
 
 **Figure 4**
 
+*Inserting 8 Loans and Counting Rows in Each Table*
+
+[FIGURE figures/fig4_insert_loans_counts.png]
+
+**Figure 5**
+
+*All Authors and Books*
+
+[FIGURE figures/fig5_authors_books.png]
+
+**Figure 6**
+
 *All 20 Members*
 
-[FIGURE figures/fig4_members.png]
+[FIGURE figures/fig6_members.png]
 
 ## c. SQL Queries
 
@@ -46,41 +58,41 @@ INSERT is a Data Manipulation Language (DML) command that adds rows to a table (
 
 The query joins Books to Authors on AuthorID and filters on the author's name. It returns both of Chinua Achebe's books. Filtering on Authors.Name rather than on the free-text Books.Author column avoids missed matches caused by spelling differences.
 
-**Figure 5**
+**Figure 7**
 
 *Retrieving All Books by Chinua Achebe*
 
-[FIGURE figures/fig5_books_by_author.png]
+[FIGURE figures/fig7_books_by_author.png]
 
 ### Dropping the Authors table
 
 DROP TABLE removes a table's structure and all of its data permanently (Peterson, 2023; Yadav, 2022). My first attempt failed with error 1451 because the foreign key in Books still referenced Authors. MariaDB refuses to drop a table that another table depends on, which protects referential integrity (MariaDB, n.d.-b). I removed the foreign key and the AuthorID column with ALTER TABLE, then dropped Authors successfully. SHOW TABLES confirms that only the three original tables remain.
 
-**Figure 6**
+**Figure 8**
 
 *Dropping Authors After Removing the Foreign Key*
 
-[FIGURE figures/fig6_drop_authors.png]
+[FIGURE figures/fig8_drop_authors.png]
 
 ### Members who borrowed a specific book
 
 This query joins Members, Loans, and Books and filters on the title Things Fall Apart. Because Amina borrowed it twice, SELECT DISTINCT is used so that each borrower is listed once. The result is three members: Amina, David, and Irene.
 
-**Figure 7**
+**Figure 9**
 
 *Members Who Borrowed Things Fall Apart*
 
-[FIGURE figures/fig7_members_borrowed.png]
+[FIGURE figures/fig9_members_borrowed.png]
 
 ### Adding MembershipType to Members
 
-ALTER TABLE ... ADD COLUMN adds the new attribute without recreating the table (Peterson, 2023). Because Members already had 20 rows, I declared the column NOT NULL with DEFAULT 'Standard', so existing members received a valid value immediately. A CHECK constraint limits the column to Standard, Student, or Premium. An UPDATE then moved three members to the Student type, and the grouped count confirms 17 Standard and 3 Student members.
+ALTER TABLE ... ADD COLUMN adds the new attribute without recreating the table (Peterson, 2023). Because Members already had 20 rows, I declared the column NOT NULL with DEFAULT 'Standard', so existing members received a valid value immediately. A CHECK constraint limits the column to Standard, Student, or Premium. I chose VARCHAR with CHECK over the MySQL-specific ENUM type because it behaves the same way in other database systems. An UPDATE then moved three members to the Student type, and the grouped count confirms 17 Standard and 3 Student members.
 
-**Figure 8**
+**Figure 10**
 
 *Altering Members and Assigning Membership Types*
 
-[FIGURE figures/fig8_alter_members.png]
+[FIGURE figures/fig10_alter_members.png]
 
 ## References
 

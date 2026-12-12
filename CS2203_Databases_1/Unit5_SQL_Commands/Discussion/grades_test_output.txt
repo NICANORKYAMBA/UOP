@@ -2,7 +2,7 @@
 DROP DATABASE IF EXISTS uni_db
 --------------
 
-Query OK, 0 rows affected, 1 warning
+Query OK, 3 rows affected
 
 --------------
 CREATE DATABASE uni_db
@@ -179,6 +179,26 @@ SELECT StudentID, AVG(Grade) AS Average FROM Grades GROUP BY StudentID
 |         1 | 88.500000 |
 |         2 | 78.000000 |
 +-----------+-----------+
+2 rows in set
+
+--------------
+UPDATE Grades SET Grade = LEAST(Grade + 5, 100)
+WHERE CourseID = 'CS1101' AND Semester = '2025-T1'
+--------------
+
+Query OK, 2 rows affected
+Rows matched: 2  Changed: 2  Warnings: 0
+
+--------------
+SELECT StudentID, CourseID, Grade FROM Grades
+--------------
+
++-----------+----------+-------+
+| StudentID | CourseID | Grade |
++-----------+----------+-------+
+|         1 | CS1101   | 93.50 |
+|         2 | CS1101   | 83.00 |
++-----------+----------+-------+
 2 rows in set
 
 Bye

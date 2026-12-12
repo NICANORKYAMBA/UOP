@@ -46,3 +46,8 @@ SELECT COUNT(*) AS GradesBefore FROM Grades;
 DELETE FROM Courses WHERE CourseID = 'CS1102';
 SELECT COUNT(*) AS GradesAfter FROM Grades;
 SELECT StudentID, AVG(Grade) AS Average FROM Grades GROUP BY StudentID;
+
+-- Test 5: a bulk change, such as a 5-point curve for one course, capped at 100
+UPDATE Grades SET Grade = LEAST(Grade + 5, 100)
+WHERE CourseID = 'CS1101' AND Semester = '2025-T1';
+SELECT StudentID, CourseID, Grade FROM Grades;

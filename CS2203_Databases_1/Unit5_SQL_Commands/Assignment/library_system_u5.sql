@@ -62,16 +62,26 @@ INSERT INTO Authors
 
 INSERT INTO Books
     (ISBN, Title, Author, AuthorID, Genre, Quantity) VALUES
-    ('9780000001016', 'Things Fall Apart', 'Chinua Achebe', 1, 'Fiction', 5),
-    ('9780000001023', 'Arrow of God', 'Chinua Achebe', 1, 'Fiction', 2),
-    ('9780000002013', 'Weep Not, Child', 'Ngugi wa Thiong''o', 2, 'Fiction', 4),
-    ('9780000002020', 'A Grain of Wheat', 'Ngugi wa Thiong''o', 2, 'Fiction', 3),
-    ('9780000003010', 'Purple Hibiscus', 'Chimamanda Ngozi Adichie', 3, 'Fiction', 3),
-    ('9780000003027', 'Half of a Yellow Sun', 'Chimamanda Ngozi Adichie', 3, 'Historical', 2),
-    ('9780000004017', 'Pride and Prejudice', 'Jane Austen', 4, 'Classic', 4),
-    ('9780000004024', 'Emma', 'Jane Austen', 4, 'Classic', 2),
-    ('9780000005014', 'Nineteen Eighty-Four', 'George Orwell', 5, 'Dystopian', 6),
-    ('9780000005021', 'Animal Farm', 'George Orwell', 5, 'Satire', 5);
+    ('9780000001016', 'Things Fall Apart',
+        'Chinua Achebe', 1, 'Fiction', 5),
+    ('9780000001023', 'Arrow of God',
+        'Chinua Achebe', 1, 'Fiction', 2),
+    ('9780000002013', 'Weep Not, Child',
+        'Ngugi wa Thiong''o', 2, 'Fiction', 4),
+    ('9780000002020', 'A Grain of Wheat',
+        'Ngugi wa Thiong''o', 2, 'Fiction', 3),
+    ('9780000003010', 'Purple Hibiscus',
+        'Chimamanda Ngozi Adichie', 3, 'Fiction', 3),
+    ('9780000003027', 'Half of a Yellow Sun',
+        'Chimamanda Ngozi Adichie', 3, 'Historical', 2),
+    ('9780000004017', 'Pride and Prejudice',
+        'Jane Austen', 4, 'Classic', 4),
+    ('9780000004024', 'Emma',
+        'Jane Austen', 4, 'Classic', 2),
+    ('9780000005014', 'Nineteen Eighty-Four',
+        'George Orwell', 5, 'Dystopian', 6),
+    ('9780000005021', 'Animal Farm',
+        'George Orwell', 5, 'Satire', 5);
 
 INSERT INTO Members (Name, Email, Phone) VALUES
     ('Amina Otieno', 'amina.otieno@example.com', '+254700111201'),
