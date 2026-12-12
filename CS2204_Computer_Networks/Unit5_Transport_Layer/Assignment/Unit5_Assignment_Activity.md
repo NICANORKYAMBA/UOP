@@ -4,7 +4,7 @@
 **Student:** Nicanor Maswili
 **Due:** December 16, 2026
 
-Once the remote office's addressing is fixed, the transport layer governs how traffic behaves on the repaired paths. This paper explains how the TCP handshake and sliding window keep transfers stable and how Remote Procedure Call (RPC) connects services across sites, using a real handshake and RPC call that I captured with tcpdump.
+Once the remote office's addressing is fixed, the transport layer governs traffic on the repaired paths. This paper explains how the TCP handshake and sliding window keep transfers stable and how Remote Procedure Call (RPC) connects services across sites, using a real handshake and RPC call that I captured with tcpdump.
 
 ## Part 1: The TCP Handshake and Sliding Window
 
@@ -52,13 +52,13 @@ Without window scaling, the link would never run above 13% of its capacity. The 
 
 ### Why both matter for stable transfer
 
-The handshake synchronizes sequence numbers, and the window keeps data reliable, ordered, and paced to the receiver. Congestion control uses the same window: the sender transmits min(cwnd, advertised window) (Dordal, 2023, Section 19.1). After three duplicate ACKs, fast retransmit resends a lost segment without waiting for a timeout (Allman et al., 2009). Returning ACKs pace new transmissions, so stability comes from the protocol itself (Dordal, 2023, Section 19.1).
+The handshake synchronizes sequence numbers; the window keeps data reliable, ordered, and paced. Congestion control uses the same window: the sender transmits min(cwnd, advertised window) (Dordal, 2023, Section 19.1). After three duplicate ACKs, fast retransmit resends a lost segment without waiting for a timeout (Allman et al., 2009). Returning ACKs pace new transmissions, and because every TCP sender backs off on loss, many independent connections can share Internet links without collapse (Dordal, 2023, Sections 19.1 and 19.10).
 
 ## Part 2: Remote Procedure Call in Distributed Environments
 
 ### Purpose and operation
 
-RPC lets a program call a procedure on another host as if it were local: the client sends a request with parameters and the server returns a reply (Dordal, 2023, Section 16.5). Birrell and Nelson (1984) describe five parts: the user, the user-stub, the RPC runtime, the server-stub, and the server. The stub packs the arguments into packets, and the runtime delivers them reliably. XDR encoding gives both sides one data format (Dordal, 2023, Section 16.5.2), and a transaction ID (xid) matches each reply to its call (Thurlow, 2009).
+RPC lets a program call a procedure on another host as if it were local: the client sends a request with parameters and the server returns a reply (Dordal, 2023, Section 16.5). Birrell and Nelson (1984) describe five parts: the user, the user-stub, the RPC runtime, the server-stub, and the server. The stub packs the arguments into packets, and the runtime delivers them reliably. XDR encodes data in one machine-independent format, such as big-endian integers, so different hardware can interoperate (Dordal, 2023, Section 16.5.2), and a transaction ID (xid) matches each reply to its call (Thurlow, 2009).
 
 In my demo, the client wrote `lookup_user("amina")` as an ordinary call, and packets 4 to 8 in Figure 1 show it becoming a 301-byte request and a 513-byte reply over one TCP connection.
 
