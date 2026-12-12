@@ -1,0 +1,21 @@
+=== Test 1: TCP handshake, sliding window and RPC call on loopback ===
+RPC result: {'site': 'remote-office', 'ipv4': '10.20.1.25', 'ipv6': '2001:db8:b:1::25'}
+=== Test 2: SYN to an address with no route back (addressing fault) ===
+connect() failed after 10.0 s: TimeoutError('timed out')
+--- capture 1 ---
+05:19:04.480224 IP 127.0.0.1.37634 > 127.0.0.1.8000: Flags [S], seq 2122769046, win 65495, options [mss 65495,sackOK,TS val 3080853010 ecr 0,nop,wscale 10], length 0
+05:19:04.480238 IP 127.0.0.1.8000 > 127.0.0.1.37634: Flags [S.], seq 276104225, ack 2122769047, win 65483, options [mss 65495,sackOK,TS val 1572863023 ecr 3080853010,nop,wscale 10], length 0
+05:19:04.480249 IP 127.0.0.1.37634 > 127.0.0.1.8000: Flags [.], ack 1, win 64, options [nop,nop,TS val 3080853010 ecr 1572863023], length 0
+05:19:04.480286 IP 127.0.0.1.37634 > 127.0.0.1.8000: Flags [P.], seq 1:142, ack 1, win 64, options [nop,nop,TS val 3080853010 ecr 1572863023], length 141
+05:19:04.480291 IP 127.0.0.1.8000 > 127.0.0.1.37634: Flags [.], ack 142, win 64, options [nop,nop,TS val 1572863023 ecr 3080853010], length 0
+05:19:04.480310 IP 127.0.0.1.37634 > 127.0.0.1.8000: Flags [P.], seq 142:302, ack 1, win 64, options [nop,nop,TS val 3080853010 ecr 1572863023], length 160
+05:19:04.480320 IP 127.0.0.1.8000 > 127.0.0.1.37634: Flags [.], ack 302, win 64, options [nop,nop,TS val 1572863023 ecr 3080853010], length 0
+05:19:04.480732 IP 127.0.0.1.8000 > 127.0.0.1.37634: Flags [P.], seq 1:514, ack 302, win 64, options [nop,nop,TS val 1572863024 ecr 3080853010], length 513
+05:19:04.480739 IP 127.0.0.1.37634 > 127.0.0.1.8000: Flags [.], ack 514, win 64, options [nop,nop,TS val 3080853011 ecr 1572863024], length 0
+05:19:04.480767 IP 127.0.0.1.8000 > 127.0.0.1.37634: Flags [F.], seq 514, ack 302, win 64, options [nop,nop,TS val 1572863024 ecr 3080853011], length 0
+--- capture 2 ---
+05:19:08.508695 IP 172.17.0.4.39678 > 10.99.99.99.443: Flags [S], seq 553571308, win 64240, options [mss 1460,sackOK,TS val 1961785415 ecr 0,nop,wscale 10], length 0
+05:19:09.533525 IP 172.17.0.4.39678 > 10.99.99.99.443: Flags [S], seq 553571308, win 64240, options [mss 1460,sackOK,TS val 1961786440 ecr 0,nop,wscale 10], length 0
+05:19:10.561532 IP 172.17.0.4.39678 > 10.99.99.99.443: Flags [S], seq 553571308, win 64240, options [mss 1460,sackOK,TS val 1961787468 ecr 0,nop,wscale 10], length 0
+05:19:11.585532 IP 172.17.0.4.39678 > 10.99.99.99.443: Flags [S], seq 553571308, win 64240, options [mss 1460,sackOK,TS val 1961788492 ecr 0,nop,wscale 10], length 0
+05:19:12.605726 IP 172.17.0.4.39678 > 10.99.99.99.443: Flags [S], seq 553571308, win 64240, options [mss 1460,sackOK,TS val 1961789512 ecr 0,nop,wscale 10], length 0
