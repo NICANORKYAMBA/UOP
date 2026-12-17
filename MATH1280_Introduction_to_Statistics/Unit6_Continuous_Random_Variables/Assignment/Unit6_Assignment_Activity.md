@@ -4,11 +4,11 @@
 **Student:** Nicanor Maswili
 **Due:** December 23, 2026
 
-I model the airport data with two continuous distributions and check each answer a second way. My main source is the course textbook (Illowsky et al., 2023), which is peer reviewed, current, and sets the course notation. I cross-checked formulas in the NIST/SEMATECH (n.d.-a, n.d.-b) handbook, a government technical reference with no commercial bias. The assigned video (The Organic Chemistry Tutor, 2019) helped with setup only.
+I model the airport data with two continuous distributions and check each answer twice. I chose sources by relevance, currency, authority, audience, and bias. The peer-reviewed course textbook (Illowsky et al., 2023) is current, written for students, and sets the course notation. The NIST/SEMATECH (n.d.-a, n.d.-b) handbook, a government reference for engineers with no commercial interest, cross-checks the formulas. The assigned video (The Organic Chemistry Tutor, 2019) is less authoritative, so it only confirmed setup steps.
 
 ## Question 1: Continuous Probability Density Functions
 
-A continuous random variable can take any value in an interval. Check-in time is one: a passenger could take 7, 7.4, or 7.41 minutes. Its probability density function f(x) is a curve where the area between two values is the probability that X lands between them, and the total area is 1 (Illowsky et al., 2023, Section 5.1).
+A continuous random variable can take any value in an interval. Check-in time is one: a passenger could take 7, 7.4, or 7.41 minutes. Its probability density function f(x) is a curve with f(x) ≥ 0 where the area between two values is the probability that X lands between them, and the total area is 1 (Illowsky et al., 2023, Section 5.1).
 
 A discrete distribution differs in three ways:
 
@@ -36,7 +36,7 @@ Let X = check-in time in minutes for an on-time passenger. All times from 5 to 1
 
 In Figure 1 the density is a rectangle 10 wide and 0.1 high, with area 1. The shaded strip covers 3 of the 10 minutes, so it holds 30% of the area.
 
-**Interpretation:** about 30% of on-time passengers take 7 to 10 minutes, so of 200 such passengers I expect about 60 in that range. The mean is (a + b)/2 = 10 minutes (NIST/SEMATECH, n.d.-b), so planning desk staff around 10 minutes per passenger would still leave half running longer.
+**Interpretation:** about 30% of on-time passengers take 7 to 10 minutes, or about 60 of every 200. The mean is (a + b)/2 = 10 minutes (NIST/SEMATECH, n.d.-b), so staffing desks for 10 minutes per passenger would leave half running longer.
 
 ## Question 3: Exponential Distribution for Late Arrivals
 
@@ -52,7 +52,7 @@ Let X = minutes for a late passenger to clear security and reach the gate, with 
 - Step 4: e^(−0.5) = 0.6065
 - Step 5: P(X < 5) = 1 − 0.6065 = **0.3935**
 
-**Check:** NIST/SEMATECH (n.d.-a) writes F(x) = 1 − e^(−x/β), where β is the mean. With β = 10, F(5) = 1 − e^(−0.5) = 0.3935.
+**Check:** NIST/SEMATECH (n.d.-a) writes F(x) = 1 − e^(−x/β), where the scale β equals the mean when the curve starts at 0. With β = 10, F(5) = 1 − e^(−0.5) = 0.3935.
 
 **Figure 2**
 
@@ -60,9 +60,9 @@ Let X = minutes for a late passenger to clear security and reach the gate, with 
 
 [FIGURE figures/fig2_exponential.png]
 
-In Figure 2 the curve peaks at 0 and falls, so short times are most likely, but a long tail runs past 30 minutes. The shaded area is the 0.3935 found above.
+In Figure 2 the curve peaks at 0 and falls, so short times are most likely, but a long tail runs past 30 minutes. The shaded area is 0.3935.
 
-**Interpretation:** only about 39% of late passengers reach the gate within 5 minutes, and 61% take longer. Someone reaching security 5 minutes before the gate closes is more likely to miss the flight than make it, which in my view justifies a fast-track lane for late passengers.
+**Interpretation:** only about 39% of late passengers reach the gate within 5 minutes. Someone reaching security 5 minutes before the gate closes is more likely to miss the flight than make it, which in my view justifies a fast-track lane.
 
 ## References
 
