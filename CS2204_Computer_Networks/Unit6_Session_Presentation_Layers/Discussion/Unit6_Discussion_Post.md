@@ -6,32 +6,31 @@
 
 ## 1. TLS Across the Web Application Tiers
 
-I would run TLS 1.3 on every hop (browser, load balancer, application servers, database), with mutual TLS internally so each tier proves its identity by certificate.
+I would run TLS 1.3 on every hop: browser, load balancer, application servers, and database.
 
-- **Establishment:** TLS 1.3 needs one round trip, encrypts every handshake message after ServerHello, and allows only key exchanges with forward secrecy (Rescorla, 2018, Sections 1.2 and 2).
-- **Maintenance:** after a full handshake the server issues tickets for resumption with a pre-shared key (PSK) (Rescorla, 2018, Section 2.2). In my OpenSSL 3.6.5 test, the second connection printed "Reused, TLSv1.3", skipped the certificate chain, and read 1,329 handshake bytes instead of 1,844. Long-lived database links send KeyUpdate to rotate keys (Rescorla, 2018, Section 4.6.3). I would disable 0-RTT for write requests, because that data can be replayed and is not forward secret (Rescorla, 2018, Section 2.3).
-- **Termination:** each side sends close_notify (Rescorla, 2018, Section 6.1), and tickets expire. My test server advertised a 7,200-second lifetime.
+- **Establishment:** the client sends ClientHello with an ECDHE key share; the server replies with ServerHello and its share, then encrypted Certificate, CertificateVerify, and Finished messages. On internal hops the server adds CertificateRequest, so the client also proves its identity. It takes one round trip, and every public-key exchange is forward secret (Rescorla, 2018, Sections 1.2 and 2).
+- **Maintenance:** after a full handshake the server issues tickets for resumption with a pre-shared key (PSK) (Rescorla, 2018, Section 2.2). In my OpenSSL test, the second connection printed "Reused, TLSv1.3" and skipped the certificate chain. Long-lived database links send KeyUpdate to rotate keys (Rescorla, 2018, Section 4.6.3). 0-RTT stays off for writes, since early data can be replayed (Rescorla, 2018, Section 2.3).
+- **Termination:** each side sends close_notify (Rescorla, 2018, Section 6.1), and tickets expire (7,200 seconds in my test).
 
-**Scalability:** terminating TLS at the load balancer saves CPU, but all nodes must share ticket keys or resumption fails after a reroute, and connection pooling avoids a handshake per query. **Compatibility:** older clients may lack 1.3, so I would allow TLS 1.2 with forward-secret suites only.
+**Scalability:** terminating TLS at the load balancer saves CPU, but every node needs the shared ticket keys or resumption fails after rerouting; connection pooling avoids a handshake per query. **Compatibility:** older clients may lack 1.3, so I would allow TLS 1.2 with forward-secret suites only.
 
 ## 2a. Compression for the Messenger
 
-Chat text needs lossless compression; lossy methods suit only media such as images (Prof. Saleh Oqeili Lectures, 2020). Short messages give a compressor little history, so I would use Zstandard with a trained dictionary. Peers would get the dictionary out of band, and each frame names it by Dictionary_ID (Collet & Kucherawy, 2021, Sections 3.1.1.1 and 5). On 100 synthetic JSON messages averaging 195 bytes, gzip reached 165, plain zstd 162, and zstd with a 4 KB dictionary 70, though real chat varies more. Compression must precede encryption, but compressing secrets beside attacker-chosen text enabled the CRIME and BREACH attacks (Sheffer et al., 2015, Section 2.6), so I would compress only message bodies and pad ciphertexts to fixed sizes.
+Chat text needs lossless compression; lossy methods suit media such as images (Prof. Saleh Oqeili Lectures, 2020). Short messages give a compressor little history, so I use Zstandard with a trained dictionary. Peers share the dictionary out of band, and each frame names its Dictionary_ID (Collet & Kucherawy, 2021, Sections 3.1.1.1 and 5). In my test, 100 synthetic 195-byte messages shrank to 165 bytes with gzip and 70 with dictionary zstd; real chat varies more. Compression must precede encryption, but compressing secrets beside attacker-chosen text enabled the CRIME and BREACH attacks (Sheffer et al., 2015, Section 2.6), so I would compress only message bodies and pad ciphertexts to fixed sizes.
 
 ## 2b. End-to-End Encryption Without a Central Server
 
-- **Key agreement:** X3DH lets Alice start a session while Bob is offline, using prekeys he published earlier (Marlinspike & Perrin, 2016). Peers could publish prekeys in a distributed hash table.
+I measure the design against the four goals in Padhye et al. (2018, Section 1.2): confidentiality, integrity, authentication, and non-repudiation.
+
+- **Key agreement:** X3DH lets Alice start a session while Bob is offline, using prekeys he published earlier (Marlinspike & Perrin, 2016). A distributed hash table can hold the prekeys.
 - **Per-message keys:** the Double Ratchet gives every message a fresh key that is deleted after use and recovers from key theft (Perrin et al., 2025).
-- **Ciphers:** messages use AES-256-GCM, the longest AES key option (Padhye et al., 2018, Section 7.6). Public-key steps only exchange the symmetric keys, which is hybrid encryption (Stohrer & Lugrin, 2023).
-- **Groups:** MLS handles groups of thousands, with rekeying cost logarithmic in group size (Barnes et al., 2023).
+- **Ciphers:** AES-256-GCM, the longest AES key (Padhye et al., 2018, Section 7.6), gives confidentiality, and its tag checks integrity like a MAC (Padhye et al., 2018, Section 8.2.3). Public-key steps only exchange symmetric keys, which is hybrid encryption (Stohrer & Lugrin, 2023).
 
-Without certificate authorities, users verify key fingerprints. Signatures give authentication and non-repudiation (Padhye et al., 2018, Section 10.3), yet X3DH deliberately keeps deniability (Marlinspike & Perrin, 2016).
+Without certificate authorities, users authenticate by comparing key fingerprints. Signatures would add non-repudiation (Padhye et al., 2018, Section 10.3), yet X3DH deliberately keeps deniability (Marlinspike & Perrin, 2016).
 
-**Question:** Should a messenger give up the non-repudiation that digital signatures offer so that users keep deniability, and who benefits from each choice?
+**Question:** Should a messenger trade the non-repudiation of digital signatures for deniability, and who benefits from each choice?
 
 ## References
-
-Barnes, R., Beurdouche, B., Robert, R., Millican, J., Omara, E., & Cohn-Gordon, K. (2023). *The Messaging Layer Security (MLS) protocol* (RFC 9420). RFC Editor. https://www.rfc-editor.org/rfc/rfc9420
 
 Collet, Y., & Kucherawy, M. (Ed.). (2021). *Zstandard compression and the 'application/zstd' media type* (RFC 8878). RFC Editor. https://www.rfc-editor.org/rfc/rfc8878
 
