@@ -1,0 +1,13 @@
+## TLS 1.3 resumption test (OpenSSL 3.6.5, localhost, self-signed P-256 cert)
+== full.log
+Certificate chain
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+SSL handshake has read 1844 bytes and written 1538 bytes
+    TLS session ticket lifetime hint: 7200 (seconds)
+== resume.log
+Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+SSL handshake has read 1329 bytes and written 1809 bytes
+    TLS session ticket lifetime hint: 7200 (seconds)
+
+## zstd dictionary test (1,000 synthetic training messages, 100 test messages, 4,096-byte dictionary, level 19)
+messages 100, raw avg 195 B, gzip avg 165 B, zstd avg 162 B, zstd+dict avg 70 B, dict saving 64%

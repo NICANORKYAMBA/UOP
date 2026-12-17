@@ -35,7 +35,34 @@ Weights: Discussion Forums 30, Programming Assignments 40, Graded Quizzes 10, Fi
 
 ## CS 2204 Computer Networks (Muhammad Abid Qazi)
 
-Grades not pasted yet.
+Weights: Discussion Forums 30 (6 × 5), Assignment Activities 40 (5 × 8), Graded Quizzes 10, Final Exam 20.
+
+| Item | Score | Weight earned | Status |
+|---|---|---|---|
+| Discussion Forum Unit 1 | 98% | 4.9 / 5 | Graded |
+| Discussion Forum Unit 3 | 98% | 4.9 / 5 | Graded |
+| Discussion Forum Unit 4 | 98% | 4.9 / 5 | Graded |
+| Discussion Forum Unit 5 | | / 5 | Submitted, awaiting grade |
+| Discussion Forum Unit 6 | | / 5 | Due Dec 23 |
+| Discussion Forum Unit 8 | | / 5 | Upcoming |
+| Assignment Unit 2 | 92% | 7.36 / 8 | Graded |
+| Assignment Unit 3 | 85% | 6.8 / 8 | Graded |
+| Assignment Unit 4 | 100% | 8 / 8 | Graded |
+| Assignment Unit 5 | | / 8 | Submitted, awaiting grade |
+| Assignment Unit 7 | | / 8 | Upcoming |
+| Graded Quiz Unit 3 | 100% | 5 / 5 | Graded |
+| Graded Quiz Unit 6 | | / 5 | Upcoming |
+| Final Exam | | / 20 | Upcoming |
+
+- Points earned so far: 41.86 out of 44 graded (95.1% on graded work).
+- Brightspace shows 41.86% because ungraded items count as zero.
+
+### Instructor feedback to carry forward
+- Justify strong technical claims; don't overstate (Unit 2: Differential Manchester does not itself protect against EMI).
+- Use authoritative academic and technical sources (RFCs, textbooks, standards), not YouTube or lesser websites (Unit 2).
+- Keep Turnitin low; Unit 2 was 24% (Unit 2).
+- State the assumptions behind calculations, and separate a possible cause from a confirmed one (Unit 3: a CRC remainder does not locate the corrupted bits).
+- Discussions score 98%, so the small loss is likely in one rubric line; keep strong course-reading links and an error-free post.
 
 ## MATH 1280 Introduction to Statistics (Yusuf Babatunde Hammed)
 
