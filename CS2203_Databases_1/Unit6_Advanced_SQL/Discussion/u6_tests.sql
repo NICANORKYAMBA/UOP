@@ -110,3 +110,9 @@ CREATE VIEW student_emails AS SELECT student_id, email FROM Students;
 ALTER TABLE Students CHANGE email email_address VARCHAR(100) NOT NULL;
 SELECT * FROM student_emails;
 CHECK TABLE student_emails;
+
+-- T12. UNION removes duplicates; UNION ALL keeps them (FULL JOIN emulation: 12 vs 24 rows)
+SELECT COUNT(*) AS union_all_rows FROM (
+SELECT s.first_name, c.code FROM Students s LEFT JOIN Enrollments e ON e.student_id = s.student_id LEFT JOIN Courses c ON c.course_id = e.course_id
+UNION ALL
+SELECT s.first_name, c.code FROM Students s JOIN Enrollments e ON e.student_id = s.student_id RIGHT JOIN Courses c ON c.course_id = e.course_id) x;

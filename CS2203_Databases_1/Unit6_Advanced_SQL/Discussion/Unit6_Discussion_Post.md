@@ -25,7 +25,7 @@ Each part guards against a specific error:
 - **COUNT(DISTINCT course_id)** counts a retaken course only once.
 - **HAVING** filters the groups after counting, which WHERE cannot do.
 
-The query returned three students. A naive version using COUNT(*) and grouping by name returned four rows: it wrongly included Chloe, who has one active and one dropped course, and merged the two Brians into one row with four enrollments. The data in both cases had integrity, meaning it was complete and consistent, but only the careful query gave a valid answer that matched reality (Segner, 2023).
+The query returned three students. A naive version using COUNT(*) and grouping by name returned four: it wrongly included Chloe, who has one active and one dropped course, and merged the two Brians into one row with four enrollments. The data had integrity, meaning it was complete and consistent, but only the careful query gave a valid answer matching reality (Segner, 2023).
 
 The constraints protect the data the query reads. Entity integrity requires a primary key with no null parts, and referential integrity requires every foreign key to match an existing primary key (Watt, n.d.). In my tests, a duplicate enrollment failed with error 1062, and an enrollment for a non-existent student failed with error 1452, so the join never counts orphan rows.
 
@@ -33,14 +33,14 @@ The constraints protect the data the query reads. Entity integrity requires a pr
 
 Joins combine rows from two tables through related columns (Vidhya et al., 2016, pp. 142–146).
 
-- **INNER JOIN** returns only matching rows, such as students with their current courses for a class list.
+- **INNER JOIN** returns only matching rows, such as students with their courses for a class list.
 - **LEFT JOIN** returns every row from the left table, with NULLs where there is no match. Adding `WHERE e.student_id IS NULL` found Esther, who is not enrolled in anything, so the registrar could contact her.
 - **RIGHT JOIN** keeps every row from the right table. Placing Courses on the right found PHIL1404, which has no students and may need to be cancelled.
 - **FULL JOIN** keeps unmatched rows from both sides, which suits an audit report. MariaDB supports only LEFT and RIGHT outer joins (MariaDB, n.d.-a), so my FULL JOIN failed with error 1064, but LEFT JOIN UNION RIGHT JOIN produced the full result, including Esther and PHIL1404.
 
 ## The Value of Nested Selects, Subqueries, and Unions
 
-A subquery is a query placed inside another query, most often in the WHERE clause to narrow the outer query's results (Chris, 2022). I rewrote my query as `WHERE student_id IN (SELECT student_id FROM Enrollments ... HAVING COUNT(DISTINCT course_id) >= 2)`, and it returned the same three students. Subqueries break a question into steps, finding the students first and then their names (Vidhya et al., 2016, pp. 116–117), and they can compare rows with an aggregate, such as students whose course load is above average. UNION combines the results of several SELECT statements and removes duplicate rows (Vidhya et al., 2016, pp. 103–104), as my FULL JOIN workaround showed. Together, they let one statement answer questions that would otherwise need several queries and manual merging.
+A subquery is a query placed inside another query, most often in the WHERE clause to narrow the outer query's results (Chris, 2022). I rewrote my query as `WHERE student_id IN (SELECT student_id FROM Enrollments ... HAVING COUNT(DISTINCT course_id) >= 2)`, and it returned the same three students. Subqueries break a question into steps, finding the students first and then their names (Vidhya et al., 2016, pp. 116–117), and they can compare rows with an aggregate, such as students whose course load is above average. UNION combines the results of several SELECT statements and removes duplicate rows (Vidhya et al., 2016, pp. 103–104). This mattered in my FULL JOIN workaround: UNION returned 12 rows, while UNION ALL returned 24, because every matched pair appeared in both halves. Together, they let one statement answer questions that would otherwise need several queries and manual merging.
 
 ## Challenges With Views and Strategies
 
