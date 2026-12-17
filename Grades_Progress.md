@@ -39,7 +39,37 @@ Grades not pasted yet.
 
 ## MATH 1280 Introduction to Statistics (Yusuf Babatunde Hammed)
 
-Grades not pasted yet.
+Weights: Assignment Activities 55 (8 × 6.88), Discussion Forums 20 (3 × 6.67), Graded Quizzes 10, Final Exam (proctored) 15.
+
+| Item | Score | Weight earned | Status |
+|---|---|---|---|
+| Assignment Unit 1 | 82.4% | 5.67 / 6.88 | Graded |
+| Assignment Unit 2 | 94.8% | 6.52 / 6.88 | Graded |
+| Assignment Unit 3 | 86.5% | 5.95 / 6.88 | Graded |
+| Assignment Unit 4 | 81% | 5.57 / 6.88 | Graded |
+| Assignment Unit 5 | | / 6.88 | Submitted, awaiting grade |
+| Assignment Unit 6 | | / 6.88 | Due Dec 23 |
+| Assignment Units 7, 8 | | / 13.76 | Upcoming |
+| Discussion Forum Unit 2 | 98% | 6.53 / 6.67 | Graded |
+| Discussion Forum Unit 5 | | / 6.67 | Submitted, awaiting grade |
+| Discussion Forum Unit 7 | | / 6.67 | Upcoming |
+| Graded Quiz Unit 3 | 100% | 5 / 5 | Graded |
+| Graded Quiz Unit 6 | | / 5 | Upcoming |
+| Final Exam (Proctored) | | / 15 | Upcoming |
+
+- Points earned so far: 35.23 out of 39.19 graded (89.9% on graded work).
+- Brightspace shows 35.23% because ungraded items count as zero.
+
+### Instructor feedback to carry forward
+- Double spacing is required; 1.5 spacing earned zero for formatting in Units 1, 3 and 4. From Unit 6 the main MATH docx is built double-spaced.
+- Turnitin was 63% in Unit 3, and the instructor warned of significant deductions next time. Use original wording and check similarity.
+- Stay under 750 words including headings, captions and formulas (Unit 4 went over).
+- Give your own interpretation, not standard phrasing; develop any suggestion you make (Unit 4).
+- Name the row and column for every table value, and show every term of a sum (Unit 4).
+- Discuss every figure in the text (Unit 4).
+- Keep video sources few and verifiable; prefer authoritative sources (Units 1, 4).
+- Put references in alphabetical order and use the standard OpenStax title, *Introductory statistics 2e* (Unit 2).
+- Write the separate probabilities, e.g. P(G) and P(Y | G), before multiplying (Unit 3).
 
 ## PHIL 1404 Global Ethics (Louis Aurel Messi)
 

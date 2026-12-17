@@ -22,7 +22,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 FONT = "Times New Roman"
 import os
-SPACING = float(os.environ.get("SPACING", "1.5"))  # user preference: 1.5 line spacing, block paragraphs, left-aligned headings
+SPACING = float(os.environ.get("SPACING", "2"))  # MATH 1280 rubric requires double spacing (instructor deducted for 1.5)
 MONO = "Courier New"
 HERE = Path(__file__).resolve().parent
 
@@ -47,6 +47,8 @@ JOBS = [
      "Unit5_Geometric_Hypergeometric_Poisson/Assignment/Unit5_Assignment_Activity.docx", True, "December 16, 2026"),
     ("Unit5_Geometric_Hypergeometric_Poisson/Discussion/Unit5_Discussion_Post.md",
      "Unit5_Geometric_Hypergeometric_Poisson/Discussion/Unit5_Discussion_Post.docx", False, "December 16, 2026"),
+    ("Unit6_Continuous_Random_Variables/Assignment/Unit6_Assignment_Activity.md",
+     "Unit6_Continuous_Random_Variables/Assignment/Unit6_Assignment_Activity.docx", True, "December 23, 2026"),
 ]
 
 URL = re.compile(r"(https?://\S+)")
@@ -356,6 +358,6 @@ def build(src, out, title_page, due):
 
 if __name__ == "__main__":
     for src, out, title_page, due in JOBS:
-        if SPACING != 1.5:  # extra copy, e.g. SPACING=2 for a brief that grades double spacing
-            out = out.replace(".docx", "_double_spaced.docx")
+        if SPACING != 2:  # main file is double spaced; any other SPACING writes a separate copy
+            out = out.replace(".docx", "_alt_spacing.docx")
         build(src, out, title_page, due)
