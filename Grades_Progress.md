@@ -100,4 +100,24 @@ Weights: Assignment Activities 55 (8 × 6.88), Discussion Forums 20 (3 × 6.67),
 
 ## PHIL 1404 Global Ethics (Louis Aurel Messi)
 
-Grades not pasted yet.
+Weights: Discussion Forums 35 (6 × 5.83), Assignment Activities 30 (Units 2, 5, 8 × 10), Assignment Unit 7 (presentation) 15, Graded Quiz 5, Final Exam 15.
+
+| Item | Score | Weight earned | Status |
+|---|---|---|---|
+| Discussion Forum Unit 1 | 100% | 5.83 / 5.83 | Graded |
+| Discussion Forum Unit 2 | 97% | 5.66 / 5.83 | Graded |
+| Discussion Forum Unit 3 | 100% | 5.83 / 5.83 | Graded |
+| Discussion Forum Unit 4 | 100% | 5.83 / 5.83 | Graded |
+| Discussion Forum Unit 6 | | / 5.83 | Presentation due Sun Dec 20; peer feedback due Wed Dec 23 |
+| Discussion Forum Unit 7 | | / 5.83 | Upcoming |
+| Assignment Unit 2 | 95.5% | 9.55 / 10 | Graded |
+| Assignment Unit 5 | | / 10 | Submitted, awaiting grade |
+| Assignment Unit 7 (revised presentation) | | / 15 | Upcoming |
+| Assignment Unit 8 | | / 10 | Upcoming |
+| Graded Quiz Unit 4 | 100% | 5 / 5 | Graded |
+| Final Exam | | / 15 | Upcoming |
+
+- Points earned so far: 37.71 out of 38.32 graded (98.4% on graded work).
+- Brightspace shows 37.71% because ungraded items count as zero.
+- No written instructor comments were pasted for PHIL yet.
+
