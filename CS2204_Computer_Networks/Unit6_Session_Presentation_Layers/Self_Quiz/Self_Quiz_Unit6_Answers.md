@@ -18,7 +18,7 @@
 6. **Presentation layer and TCP.** TCP belongs to the transport layer.
 7. **Presentation.** It translates between encodings such as ASCII and EBCDIC.
 8. **Dialog control and synchronization.**
-9. **TRUE.** Classic TCP algorithms react to packet loss, not to delay.
+9. **FALSE** (course key). Congestion control regulates the sending rate to manage both loss and delay (queueing latency), so it is not mainly about minimizing packet loss.
 10. **It works on both client and server-side.**
 11. **A mechanism for calling procedures or functions remotely.**
 12. **More complex configuration.** Link state converges faster than distance vector but needs more memory, CPU, and design work.
