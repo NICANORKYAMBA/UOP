@@ -45,6 +45,8 @@ JOBS = [
      "Unit4_Egoism_and_Social_Contract/Discussion/Unit4_Discussion_Post.docx", False, "December 9, 2026"),
     ("Unit5_Utilitarianism/Assignment/Unit5_Assignment_Activity.md",
      "Unit5_Utilitarianism/Assignment/Unit5_Assignment_Activity.docx", True, "December 16, 2026"),
+    ("Unit7_Feminist_Ethics/Discussion/Unit7_Discussion_Post.md",
+     "Unit7_Feminist_Ethics/Discussion/Unit7_Discussion_Post.docx", False, "December 30, 2026"),
 ]
 
 URL = re.compile(r"(https?://\S+)")
