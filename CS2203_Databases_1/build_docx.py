@@ -51,6 +51,8 @@ JOBS = [
      "Unit5_SQL_Commands/Discussion/Unit5_Discussion_Post.docx", False, "December 16, 2026"),
     ("Unit6_Advanced_SQL/Discussion/Unit6_Discussion_Post.md",
      "Unit6_Advanced_SQL/Discussion/Unit6_Discussion_Post.docx", False, "December 23, 2026"),
+    ("Unit7_Database_Programming/Assignment/Unit7_Programming_Assignment.md",
+     "Unit7_Database_Programming/Assignment/Unit7_Programming_Assignment.docx", True, "December 30, 2026"),
 ]
 
 URL = re.compile(r"(https?://\S+)")

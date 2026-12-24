@@ -1,0 +1,20 @@
+Connected through MariaDB Connector/J 3.4.1 to 10.11.19-MariaDB-ubu2204
+
+== 1 order that succeeds ==
+buyer 1: COMMIT order 1, total $92.50
+stock: 101=3,102=0,103=1,104=7 | orders: 1, order lines: 2
+
+== 2 order that fails on its second item (charger sold out) ==
+buyer 2: ROLLBACK, insufficient stock for Phone charger (have 0, need 1)
+stock: 101=3,102=0,103=1,104=7 | orders: 1, order lines: 2
+
+== 3 two buyers race for the last basket (product 103, stock 1) ==
+buyer 2: ROLLBACK, insufficient stock for Handmade basket (have 0, need 1)
+buyer 3: COMMIT order 4, total $25.00
+stock: 101=3,102=0,103=0,104=7 | orders: 2, order lines: 3
+
+== 4 dynamic search built at runtime, values bound as parameters ==
+SQL: SELECT product_id, name, price FROM products WHERE 1=1 AND category = ? AND price <= ?  params=[Home, 30.0]
+  -> 2 row(s) [103 Handmade basket $25.00] [104 Desk lamp $18.00]
+SQL: SELECT product_id, name, price FROM products WHERE 1=1 AND name = ?  params=[x' OR '1'='1]
+  -> 0 row(s)
