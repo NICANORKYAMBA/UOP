@@ -1,0 +1,21 @@
+agent eth0 ifIndex=2 (SNMPv3 authPriv: SHA authentication, AES privacy)
+baseline    poll1: in_rate=  0.01 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=0.085 rtt_max_ms=0.130 
+baseline    poll2: in_rate=  0.00 Mbit/s  snmp_rtt=  12 ms  loss_pct=0 rtt_avg_ms=0.085 rtt_max_ms=0.145 
+baseline    poll3: in_rate=  0.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=0.078 rtt_max_ms=0.103 
+baseline    poll4: in_rate=  0.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=0.081 rtt_max_ms=0.128 
+congestion  poll1: in_rate= 19.35 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=45.822 rtt_max_ms=58.757 
+congestion  poll2: in_rate= 20.38 Mbit/s  snmp_rtt=  12 ms  loss_pct=0 rtt_avg_ms=45.847 rtt_max_ms=58.851 
+congestion  poll3: in_rate= 20.00 Mbit/s  snmp_rtt=  12 ms  loss_pct=0 rtt_avg_ms=47.005 rtt_max_ms=59.798 
+congestion  poll4: in_rate= 20.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=46.487 rtt_max_ms=59.818 
+loss15      poll1: in_rate=  1.22 Mbit/s  snmp_rtt=  14 ms  loss_pct=15 rtt_avg_ms=0.084 rtt_max_ms=0.112 
+loss15      poll2: in_rate=  0.00 Mbit/s  snmp_rtt=  14 ms  loss_pct=10 rtt_avg_ms=0.076 rtt_max_ms=0.106 
+loss15      poll3: in_rate=  0.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=10 rtt_avg_ms=0.086 rtt_max_ms=0.132 
+loss15      poll4: in_rate=  0.00 Mbit/s  snmp_rtt=  11 ms  loss_pct=15 rtt_avg_ms=0.086 rtt_max_ms=0.119 
+latency     poll1: in_rate=  0.00 Mbit/s  snmp_rtt=  14 ms  loss_pct=0 rtt_avg_ms=149.631 rtt_max_ms=169.879 
+latency     poll2: in_rate=  0.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=152.744 rtt_max_ms=168.906 
+latency     poll3: in_rate=  0.00 Mbit/s  snmp_rtt=  14 ms  loss_pct=0 rtt_avg_ms=149.605 rtt_max_ms=169.919 
+latency     poll4: in_rate=  0.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=147.360 rtt_max_ms=169.620 
+recovered   poll1: in_rate=  0.00 Mbit/s  snmp_rtt=  14 ms  loss_pct=0 rtt_avg_ms=0.087 rtt_max_ms=0.168 
+recovered   poll2: in_rate=  0.00 Mbit/s  snmp_rtt=  14 ms  loss_pct=0 rtt_avg_ms=0.082 rtt_max_ms=0.105 
+recovered   poll3: in_rate=  0.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=0.078 rtt_max_ms=0.099 
+recovered   poll4: in_rate=  0.00 Mbit/s  snmp_rtt=  13 ms  loss_pct=0 rtt_avg_ms=0.081 rtt_max_ms=0.111 

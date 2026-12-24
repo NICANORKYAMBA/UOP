@@ -1,0 +1,31 @@
+== 1 baseline: no index, no cache, no gzip ==
+plan: QUERY PLAN
+plan: |--SCAN orders
+plan: `--USE TEMP B-TREE FOR ORDER BY
+curl: connect=0.000108s ttfb=0.037838s total=0.037965s bytes=15371
+Total transferred:      6207600 bytes
+Requests per second:    113.16 [#/sec] (mean)
+Time per request:       176.735 [ms] (mean)
+  50%    151
+  95%    236
+  99%   1363
+== 2 after composite index (customer_id, created) ==
+plan: QUERY PLAN
+plan: `--SEARCH orders USING INDEX idx_orders_customer (customer_id=?)
+curl: connect=0.000114s ttfb=0.004405s total=0.004842s bytes=15371
+Total transferred:      6207600 bytes
+Requests per second:    279.39 [#/sec] (mean)
+Time per request:       71.584 [ms] (mean)
+  50%     36
+  95%     87
+  99%   1075
+== 3 index + 30 s cache + gzip ==
+plan: QUERY PLAN
+plan: `--SEARCH orders USING INDEX idx_orders_customer (customer_id=?)
+curl: connect=0.000090s ttfb=0.004385s total=0.004469s bytes=2574
+Total transferred:      1098000 bytes
+Requests per second:    3092.48 [#/sec] (mean)
+Time per request:       6.467 [ms] (mean)
+  50%      2
+  95%      3
+  99%      4

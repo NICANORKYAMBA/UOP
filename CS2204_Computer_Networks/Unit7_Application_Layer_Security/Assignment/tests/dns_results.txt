@@ -1,0 +1,16 @@
+== 1 both servers answer authoritatively ==
+172.30.0.11: flags: qr aa www.corp.example.	300	IN	A	172.30.0.80 
+172.30.0.12: flags: qr aa www.corp.example.	300	IN	A	172.30.0.80 
+SOA serial on 172.30.0.11: 2026122401
+SOA serial on 172.30.0.12: 2026122401
+== 2 change on primary, propagation to secondary via NOTIFY ==
+secondary serial 2026122402 after .388946412 s (SOA refresh is 60 s, so NOTIFY did it)
+baseline, both servers up: mean .0907 s per lookup (docker exec overhead included)
+== 3 primary fails (container stopped) ==
+direct query to failed primary: timed out
+stub resolver lookups with primary down: 20/20 succeeded, mean 2.084 s each (includes 1 s timeout + docker exec overhead)
+172.30.0.81     www.corp.example
+with resolv.conf 'rotate': mean 1.055 s per lookup
+secondary still authoritative: flags: qr aa
+== 4 both fail ==
+lookup FAILED: no surviving server
