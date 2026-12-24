@@ -1,3 +1,5 @@
+Subject: Intersectionality, Discrimination, and Relational Autonomy: A Kenyan Perspective
+
 ## Intersectionality and My Identity
 
 Kimberlé Crenshaw coined "intersectionality" to describe how Black women's lives are shaped by gender and race at the same time, and how movements built around a "single axis" leave people with more than one of these identities even more marginalized (MacKay, 2019). Her picture is a road intersection: harm can come down the race road, the gender road, or both at once, and a law that checks one road at a time misses the person standing in the middle (TED, 2016). The effects do not simply add up, and a person can be privileged on one axis while oppressed on another (MacKay, 2019).

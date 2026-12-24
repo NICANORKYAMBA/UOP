@@ -1,3 +1,5 @@
+Subject: Normal Distribution of Coffee Wait Times: Properties, Z-Score, and Probability
+
 ## Key Properties and Their Practical Benefits
 
 My coffee wait time, X, is normally distributed, with μ = 8 minutes and a standard deviation of σ = 2 minutes, so X ~ N(8, 2). Four properties of this distribution are useful here.
