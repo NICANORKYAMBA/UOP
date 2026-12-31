@@ -53,6 +53,8 @@ JOBS = [
      "Unit7_Normal_Distribution/Discussion/Unit7_Discussion_Post.docx", False, "December 30, 2026"),
     ("Unit7_Normal_Distribution/Assignment/Unit7_Assignment_Activity.md",
      "Unit7_Normal_Distribution/Assignment/Unit7_Assignment_Activity.docx", True, "December 30, 2026"),
+    ("Unit8_Central_Limit_Theorem/Assignment/Unit8_Assignment_Activity.md",
+     "Unit8_Central_Limit_Theorem/Assignment/Unit8_Assignment_Activity.docx", True, "January 6, 2027"),
 ]
 
 URL = re.compile(r"(https?://\S+)")
@@ -123,7 +125,11 @@ def inline(p, text):
                 if URL.fullmatch(piece):
                     hyperlink(p, piece)
                 elif piece:
-                    run(p, piece, italic=(i % 2 == 1))
+                    # _{...} marks a subscript (used for statistical notation)
+                    for j, part in enumerate(re.split(r"_\{([^}]*)\}", piece)):
+                        if part:
+                            r = run(p, part, italic=(i % 2 == 1))
+                            r.font.subscript = j % 2 == 1
 
 
 def para(doc, text="", align=None, block=False, indent=False, hanging=False):
