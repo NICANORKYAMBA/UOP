@@ -2,38 +2,38 @@ Subject: The Waterfall Database Life Cycle, Safe Schema Changes, and Why Mainten
 
 ## The Waterfall stages in the database life cycle
 
-Watt (n.d.) describes the waterfall model as "a strict sequence of steps where the output of one step is the input to the next." I will use the online marketplace database I built for Unit 7 (users, products, orders and order items) as the running example.
+Watt (n.d.) describes the waterfall model as "a strict sequence of steps where the output of one step is the input to the next." My running example is the marketplace database I built for Unit 7 (users, products, orders and order items).
 
-**Requirement analysis.** Designers interview the people who will use the database and document its data and functional requirements, including an agreed meaning for each data element (Watt, n.d.). For the marketplace, this meant settling questions such as whether one order can contain several products. The output describes what the data is, not how it will be processed.
+**Requirement analysis.** Designers interview the people who will use the database and document its data and functional requirements, including an agreed meaning for each data element (Watt, n.d.). For the marketplace, this meant deciding whether one order can contain several products. The output describes what the data is, not how it is processed.
 
-**Design.** Analysis turns the requirements into a conceptual model, usually an ER diagram, and logical design turns that into tables and constraints (Watt, n.d.). Watt warns that copying the ER diagram straight into SQL does not guarantee completeness, integrity, flexibility, efficiency and usability, so the first design is refined. Here I decided that stock is a column on products and that orders reference users through a foreign key.
+**Design.** Analysis turns the requirements into a conceptual model, usually an ER diagram, and logical design turns that into tables and constraints (Watt, n.d.). Watt warns that copying the ER diagram straight into SQL does not guarantee completeness, integrity, flexibility, efficiency and usability, so the design is refined. Here I decided that stock is a column on products and that orders reference users through a foreign key.
 
-**Implementation.** The design is realized with CREATE TABLE statements and the database is populated, often by importing data from older systems (Database Systems Development Life Cycle, n.d.).
+**Implementation.** The logical schema is realized as SQL tables and constraints. Watt (n.d.) recommends writing the DDL into a script file so there is "an independent record" of how the database was defined, and my Unit 7 demo kept its DDL in code so the schema was rebuilt identically on every run. The empty tables are then populated, either by importing existing data with the DBMS import tools or through the applications built for the database (Watt, n.d.).
 
-**Testing.** Testing compares the built system with the design and requirements and produces an acceptance report or a list of errors (Watt, n.d.). For databases this covers integrity, security, performance and recoverability, for example checking that primary and foreign key rules reject bad rows (Database Systems Development Life Cycle, n.d.). In Unit 7, I tested that a sold-out product rolled back the whole order.
+**Testing.** Testing compares the built system with the design and requirements and produces an acceptance report or a list of errors (Watt, n.d.). For databases this covers integrity, security, performance and recoverability, for example checking that primary and foreign key rules reject bad rows (Database Systems Development Life Cycle, n.d.). In Unit 7, I confirmed that a sold-out product rolled back the whole order.
 
-**Deployment.** In the operation phase the database becomes fully functional for its users (Database Systems Development Life Cycle, n.d.). A known weakness of the waterfall approach is that integration with existing systems happens "in one go," and feedback from testers and customers during development is partly missing (WADIC, n.d.).
+**Deployment.** Implementation may be staged, with an initial system validated before the final one is released (Watt, n.d.), and in the operation phase the database becomes fully functional for its users (Database Systems Development Life Cycle, n.d.). A known weakness is that integration with existing systems happens "in one go," and feedback from testers and customers is partly missing (WADIC, n.d.).
 
-**Maintenance.** Maintenance handles changing requirements, bug fixes and moves to new environments, so the life cycle is "repeatedly revisited" (Watt, n.d.). This is why waterfall suits projects with clear, stable requirements (WADIC, n.d.).
+**Maintenance.** Maintenance handles changing requirements, bug fixes and moves to new environments, so the life cycle is "repeatedly revisited" (Watt, n.d.). So waterfall suits projects with clear, stable requirements (WADIC, n.d.).
 
 ## Altering a database safely
 
-Bytebase organizes schema changes into four phases: plan, review, approve and deploy (Tianzhou, 2023). In practice I would follow these steps:
+Bytebase organizes schema changes into four phases: plan, review, approve and deploy (Tianzhou, 2023). I would follow these steps:
 
-1. **Plan.** Write each change as a numbered migration file in version control, so development, staging and production receive exactly the same script. Bytebase shows how a hand-edited fix between staging and production leaves two different schemas.
+1. **Plan.** Write each change as a numbered migration file in version control, so every environment receives the same script. A hand-edited fix between environments leaves two different schemas.
 2. **Review.** Check how many rows the table holds. A small-looking ALTER on a 200-million-row table can hold an exclusive lock for a long time, so large changes should use online tools such as gh-ost or pt-osc that keep the table writable (Tianzhou, 2023).
-3. **Protect data.** Take a backup first and avoid irreversible steps. A DROP COLUMN has no undo, and renaming a column can break application code that still uses the old name (Tianzhou, 2023). Adding a new column, moving the data, switching the code and dropping the old column later is safer.
-4. **Deploy and verify.** Apply the change to dev, test and staging before production, during off-peak hours, and confirm row counts afterwards.
+3. **Protect data.** Take a backup first and avoid irreversible steps. A DROP COLUMN has no undo, and renaming a column can break application code that still uses the old name (Tianzhou, 2023). Adding a new column, copying the data, switching the code and dropping the old column later is safer.
+4. **Deploy and verify.** Apply the change to test and staging before production, off-peak, and confirm row counts afterwards.
 
-Database-level changes need the same care. MySQL's ALTER DATABASE changes overall characteristics stored in the data dictionary and requires the ALTER privilege (MySQL, n.d.). Snowflake's version can rename a database or change its Time Travel retention period (Snowflake, n.d.), which also determines how far back dropped data can be recovered.
+Database-level changes need equal care: MySQL's ALTER DATABASE changes overall characteristics stored in the data dictionary and requires the ALTER privilege (MySQL, n.d.). Snowflake's version can rename a database or change its Time Travel retention period (Snowflake, n.d.), which sets how far back dropped data can be recovered.
 
 ## Why maintenance is crucial
 
-**Performance.** Index reviews and removal of redundant data keep queries fast, and a slow database adds operating costs (Odogwu, 2022).
+**Performance.** Index reviews and removing redundant data keep queries fast, while a slow database raises operating costs (Odogwu, 2022).
 
-**Security.** Updates and patches carry fixes for stability and security, and outdated software exposes the database to known risks (Collins, 2023). Access permissions must also be updated as users join and leave (Database Systems Development Life Cycle, n.d.).
+**Security.** Updates and patches carry fixes for stability and security, and outdated software exposes the database to known risks (Collins, 2023). Access permissions must also change as users join and leave (Database Systems Development Life Cycle, n.d.).
 
-**Reliability.** Regular consistency checks catch corruption early, and systematic backups allow quick recovery after hardware failure (Collins, 2023). A backup only counts if a restore has been tested.
+**Reliability.** Regular consistency checks catch corruption early, and systematic backups allow quick recovery after hardware failure (Collins, 2023). A backup counts only once a restore is tested.
 
 ## Question for discussion
 
