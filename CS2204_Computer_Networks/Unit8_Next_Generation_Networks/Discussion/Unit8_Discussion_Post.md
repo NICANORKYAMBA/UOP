@@ -2,7 +2,7 @@ Subject: SDN, NFV, IoT, CDNs and Cellular Networks: One Ecosystem for the Smart 
 
 ## How the five technologies work together in a smart city
 
-Picture a smart city as a body. IoT networks are the senses: traffic cameras, water meters, air quality sensors and connected buses. Cellular networks are the nerves that carry that data. 5G is built to handle "very high traffic densities of devices," and its network slicing lets one physical network run several logical core networks, so a public safety slice can be kept apart from a consumer slice (3GPP, 2023).
+Picture a smart city as a body. IoT networks are the senses: traffic cameras, water meters, air quality sensors and connected buses. Cellular networks are the nerves that carry that data. 5G is built to handle "very high traffic densities of devices," and network slicing lets it run several core networks at once, each dedicated to a service (3GPP, 2023), so city services need not compete with public traffic.
 
 SDN is the brain. It separates the control plane from the forwarding plane, so a logically centralized controller can program the whole network through open interfaces (Haleplidis et al., 2015). One policy can then give an ambulance's live video priority over a parking sensor. NFV supplies the muscle. Firewalls, routers and gateways run as software on standard servers instead of dedicated hardware (Chiosi et al., 2012; Zhang, 2018), so extra security capacity can be added for a large event and removed afterwards. CDNs bring citizen services closer by placing cached copies of transport apps, maps and video on servers in many locations (Robinson, 2017), which lowers delivery cost and improves the user experience (Niven-Jenkins et al., 2012).
 
@@ -12,10 +12,10 @@ The pieces reinforce each other: the ETSI white paper calls NFV "highly compleme
 
 In an office with IoT devices, video conferencing and cloud tools, each technology answers a different question:
 
-- **SDN (how traffic flows):** It applies quality of service policies so video calls get priority over large backups, and it isolates IoT devices such as badge readers and cameras from staff laptops. This improves communication and security.
-- **NFV (where network functions run):** The firewall, VPN and router can run as virtual functions on one server, as in virtual customer premises equipment (Zhang, 2018). A new branch can be brought online in hours, which helps productivity.
-- **CDNs (where content sits):** Cloud tools load faster because static files and updates come from a nearby edge server, saving WAN bandwidth and load on central storage.
-- **IoT networks (what data is collected):** Occupancy sensors and smart lighting record room use, and that cloud-stored data guides energy use and booking.
+- **SDN (how traffic flows):** Quality of service policies give video calls priority over backups and cloud file sync, and IoT devices such as badge readers are isolated from staff laptops.
+- **NFV (where network functions run):** The firewall, VPN and router run as virtual functions on one server, as in virtual customer premises equipment (Zhang, 2018), so a new branch needs software, not shipped appliances.
+- **CDNs (where content sits):** Cloud tools load faster because static files and updates come from a nearby edge cache, which saves WAN bandwidth and offloads central storage.
+- **IoT networks (what data is collected):** Occupancy sensors record room use, and that stored data guides energy use and booking.
 - **Cellular networks (how people and devices connect):** They support mobile staff and give a backup link if the fiber fails.
 
 In short, SDN steers traffic, NFV turns hardware into software, CDNs move content closer, IoT produces data and cellular provides access.
